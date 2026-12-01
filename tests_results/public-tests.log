@@ -1,0 +1,10 @@
+test_p1_authorization (__main__.GatewayCase.test_p1_authorization) ... ok
+test_p2_reuse_connection (__main__.GatewayCase.test_p2_reuse_connection) ... ok
+test_p3_two_clients (__main__.GatewayCase.test_p3_two_clients) ... ok
+test_p4_reconnect (__main__.GatewayCase.test_p4_reconnect) ... ok
+test_p5_binary_bytes (__main__.GatewayCase.test_p5_binary_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.245s
+
+OK

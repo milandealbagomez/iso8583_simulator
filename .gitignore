@@ -1,0 +1,4 @@
+/gateway
+/tests_results/gateway
+*.o
+/build/
