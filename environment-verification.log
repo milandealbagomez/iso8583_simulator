@@ -1,0 +1,191 @@
+===== ENVIRONMENT VERIFICATION =====
+Mon Nov 30 22:13:22 UTC 2026
+===== WORKSPACE =====
+/workspace
+===== GCC =====
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+===== G++ =====
+g++ (Debian 12.2.0-14+deb12u1) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+===== CMAKE =====
+cmake version 3.25.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+===== PYTHON =====
+Python 3.12.16
+===== GIT =====
+git version 2.39.5
+===== SQLITE =====
+3.40.1 2022-12-28 14:03:47 df5c253c0b3dd24916e4ec7cf77d3db5294cc9fd45ae7b9c5e82ad8197f3alt1
+===== SQLITE PKG-CONFIG =====
+3.40.1
+===== GITHUB REMOTE =====
+fatal: detected dubious ownership in repository at '/workspace'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /workspace
+===== SMOKE TEST =====
+
+========== 1/7 Development tools and command-line utilities ==========
+[OK] gcc: /usr/bin/gcc
+[OK] g++: /usr/bin/g++
+[OK] cmake: /usr/bin/cmake
+[OK] make: /usr/bin/make
+[OK] ninja: /usr/bin/ninja
+[OK] gdb: /usr/bin/gdb
+[OK] git: /usr/bin/git
+[OK] python3: /usr/local/bin/python3
+[OK] pkg-config: /usr/bin/pkg-config
+[OK] ncat: /usr/bin/ncat
+[OK] nc: /usr/bin/nc
+[OK] curl: /usr/bin/curl
+[OK] jq: /usr/bin/jq
+[OK] xxd: /usr/bin/xxd
+[OK] sqlite3: /usr/bin/sqlite3
+[OK] openssl: /usr/bin/openssl
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+g++ (Debian 12.2.0-14+deb12u1) 12.2.0
+cmake version 3.25.1
+Python 3.12.16
+
+========== 2/7 Python runtime and installed dependencies ==========
+No broken requirements found.
+[OK] pyiso8583 4.0.1: /usr/local/lib/python3.12/site-packages/iso8583/__init__.py
+
+========== 3/7 Native library metadata (OpenSSL and SQLite3) ==========
+[OK] OpenSSL: 3.0.22
+[OK] SQLite3: 3.40.1
+
+========== 4/7 Compile, link and execute C11/C++17 using CMake, Ninja and Make ==========
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: system 
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.22")  
+-- Found SQLite3: /usr/include (found version "3.40.1") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/tmp.jBNqovxe5A/build-ninja
+[1/4] Building C object CMakeFiles/c_check.dir/main.c.o
+[2/4] Linking C executable c_check
+[3/4] Building CXX object CMakeFiles/cpp_check.dir/main.cpp.o
+[4/4] Linking CXX executable cpp_check
+[OK] GCC C11 binary executed
+[OK] Boost.Asio + Boost.System + SQLite3 + OpenSSL (SSL/Crypto) linked and executed
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: system 
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.22")  
+-- Found SQLite3: /usr/include (found version "3.40.1") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/tmp.jBNqovxe5A/build-make
+[ 25%] Building CXX object CMakeFiles/cpp_check.dir/main.cpp.o
+[ 50%] Building C object CMakeFiles/c_check.dir/main.c.o
+[ 75%] Linking C executable c_check
+[ 75%] Built target c_check
+[100%] Linking CXX executable cpp_check
+[100%] Built target cpp_check
+[OK] GCC C11 binary executed
+[OK] Boost.Asio + Boost.System + SQLite3 + OpenSSL (SSL/Crypto) linked and executed
+
+========== 5/7 Python simulator unit tests ==========
+test_administrative_response (test_iso8583_lab.Iso8583LabTests.test_administrative_response) ... ok
+test_approved_response (test_iso8583_lab.Iso8583LabTests.test_approved_response) ... ok
+test_ascii_four_digit_framing_is_separate_from_parser (test_iso8583_lab.Iso8583LabTests.test_ascii_four_digit_framing_is_separate_from_parser) ... ok
+test_authorization_falls_back_to_default_rejection (test_iso8583_lab.Iso8583LabTests.test_authorization_falls_back_to_default_rejection) ... ok
+test_binary_bitmap_roundtrip (test_iso8583_lab.Iso8583LabTests.test_binary_bitmap_roundtrip) ... ok
+test_binary_two_byte_framing_is_separate_from_parser (test_iso8583_lab.Iso8583LabTests.test_binary_two_byte_framing_is_separate_from_parser) ... ok
+test_complete_nibss_authorization_reaches_business_rules (test_iso8583_lab.Iso8583LabTests.test_complete_nibss_authorization_reaches_business_rules) ... ok
+test_declined_by_invalid_luhn_checksum (test_iso8583_lab.Iso8583LabTests.test_declined_by_invalid_luhn_checksum) ... ok
+test_declined_by_pan (test_iso8583_lab.Iso8583LabTests.test_declined_by_pan) ... ok
+test_encode_decode_roundtrip (test_iso8583_lab.Iso8583LabTests.test_encode_decode_roundtrip) ... ok
+test_escaped_separators_in_template (test_iso8583_lab.Iso8583LabTests.test_escaped_separators_in_template) ... ok
+test_every_included_spec_roundtrip (test_iso8583_lab.Iso8583LabTests.test_every_included_spec_roundtrip) ... ok
+test_financial_advice_response (test_iso8583_lab.Iso8583LabTests.test_financial_advice_response) ... ok
+test_invalid_date_is_rejected (test_iso8583_lab.Iso8583LabTests.test_invalid_date_is_rejected) ... ok
+test_luhn_validation (test_iso8583_lab.Iso8583LabTests.test_luhn_validation) ... ok
+test_message_date_expressions (test_iso8583_lab.Iso8583LabTests.test_message_date_expressions) ... ok
+test_network_sign_on_response_uses_primary_bitmap (test_iso8583_lab.Iso8583LabTests.test_network_sign_on_response_uses_primary_bitmap) ... ok
+test_nibss_profile_definitions (test_iso8583_lab.Iso8583LabTests.test_nibss_profile_definitions) ... ok
+test_nibss_profile_does_not_claim_generic_0600_support (test_iso8583_lab.Iso8583LabTests.test_nibss_profile_does_not_claim_generic_0600_support) ... ok
+test_nibss_rules_reject_missing_mandatory_fields_before_business_rules (test_iso8583_lab.Iso8583LabTests.test_nibss_rules_reject_missing_mandatory_fields_before_business_rules) ... ok
+test_nibss_two_bitmap_roundtrip (test_iso8583_lab.Iso8583LabTests.test_nibss_two_bitmap_roundtrip) ... ok
+test_raw_log_uses_printable_ascii_and_hex_escapes (test_iso8583_lab.Iso8583LabTests.test_raw_log_uses_printable_ascii_and_hex_escapes) ... ok
+test_reversal_request_response (test_iso8583_lab.Iso8583LabTests.test_reversal_request_response) ... ok
+test_reversal_response (test_iso8583_lab.Iso8583LabTests.test_reversal_response) ... ok
+test_reversal_uses_primary_and_secondary_bitmaps (test_iso8583_lab.Iso8583LabTests.test_reversal_uses_primary_and_secondary_bitmaps) ... ok
+test_substitution_capture_group (test_iso8583_lab.Iso8583LabTests.test_substitution_capture_group) ... ok
+test_three_leg_client_flow (test_iso8583_lab.Iso8583LabTests.test_three_leg_client_flow) ... ok
+test_undefined_register_is_an_error (test_iso8583_lab.Iso8583LabTests.test_undefined_register_is_an_error) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.055s
+
+OK
+
+========== 6/7 Persistent TCP and frame policy ==========
+test_decodable_iso_missing_required_fields_returns_30_and_keeps_socket (test_frame_policy.FramePolicyTests.test_decodable_iso_missing_required_fields_returns_30_and_keeps_socket) ... ok
+test_malformed_bitmap_returns_30_and_keeps_connection (test_frame_policy.FramePolicyTests.test_malformed_bitmap_returns_30_and_keeps_connection) ... ok
+test_oversized_declared_frame_closes_connection (test_frame_policy.FramePolicyTests.test_oversized_declared_frame_closes_connection) ... ok
+test_shared_gateway_socket_correlates_three_clients_by_stan (test_frame_policy.FramePolicyTests.test_shared_gateway_socket_correlates_three_clients_by_stan) ... ok
+test_truncated_frame_closes_then_new_connection_works (test_frame_policy.FramePolicyTests.test_truncated_frame_closes_then_new_connection_works) ... ok
+test_zero_length_frame_closes_only_offending_connection (test_frame_policy.FramePolicyTests.test_zero_length_frame_closes_only_offending_connection) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.563s
+
+OK
+
+========== 7/7 15-MTI TCP flow smoke ==========
+0100: wire=PASS TCP=PASS behavior=request-response-pass
+0110: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0120: wire=PASS TCP=PASS behavior=request-response-pass
+0121: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0130: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0200: wire=PASS TCP=PASS behavior=request-response-pass
+0210: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0220: wire=PASS TCP=PASS behavior=request-response-pass
+0221: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0230: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0420: wire=PASS TCP=PASS behavior=request-response-pass
+0421: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0430: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+0800: wire=PASS TCP=PASS behavior=request-response-pass
+0810: wire=PASS TCP=PASS behavior=no-rule-no-response-pass
+persistent connection: PASS; heartbeat DE3=000000, DE39=12: PASS
+SMOKE PASS: 15 wire MTIs, 6 configured request flows, 9 no-rule cases
+
+========== COMPLETE ENVIRONMENT AND SIMULATOR SMOKE TEST PASSED ==========
