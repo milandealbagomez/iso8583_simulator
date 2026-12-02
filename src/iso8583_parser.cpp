@@ -12,7 +12,7 @@ Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
     FieldTable table{};
 
     // FIXED
-    table[3] = {FieldFormat::fixed, 6}
+    table[3] = {FieldFormat::fixed, 6};
     table[4]  = {FieldFormat::fixed, 12};
     table[7]  = {FieldFormat::fixed, 10};
     table[11] = {FieldFormat::fixed, 6};
@@ -29,17 +29,17 @@ Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
     table[49] = {FieldFormat::fixed, 3};
 
     // LLVAR
-    table[2] = {FieldFormat::LLVAR, 19}
-    table[32] = {FieldFormat::LLVAR, 11};
-    table[35] = {FieldFormat::LLVAR, 37}
+    table[2] = {FieldFormat::llvar, 19};
+    table[32] = {FieldFormat::llvar, 11};
+    table[35] = {FieldFormat::llvar, 37};
 
     // LLLVAR
-    table[55]  = {FieldFormat::LLLVAR, 510};
-    table[123] = {FieldFormat::LLLVAR, 15};
+    table[55]  = {FieldFormat::lllvar, 510};
+    table[123] = {FieldFormat::lllvar, 15};
     
     // LLLLVAR
-    table[63]  = {FieldFormat::LLLLVAR, 9999};
-    table[124] = {FieldFormat::LLLLVAR, 9999};
+    table[63]  = {FieldFormat::llllvar, 9999};
+    table[124] = {FieldFormat::llllvar, 9999};
 
     return table;
 }
@@ -163,6 +163,7 @@ ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
             case FieldFormat::fixed: message.fields[de] = parse_fixed(payload, offset, spec.maximum); break;
             case FieldFormat::llvar: message.fields[de] = parse_llvar(payload, offset, spec.maximum); break;
             case FieldFormat::lllvar: message.fields[de] = parse_lllvar(payload, offset, spec.maximum); break;
+            case FieldFormat::llllvar: message.fields[de] = parse_llllvar(payload, offset, spec.maximum); break;
             case FieldFormat::unused: throw ParseError("PARSE: Unsupported Data Element " + std::to_string(de));
         }
 
