@@ -24,16 +24,16 @@ std::string Iso8583Parser::parse_fixed(const std::string& wire,
                                        std::size_t length) {
 
     // Validate offset inside wire size
-    if (offset > wire.size()) { throw ParseError("Offset outside wire size"); }
+    if (offset > wire.size()) { throw ParseError("PARSE_FIXED: Offset outside wire size"); }
 
     // Validate offset + length inside wire size
-    if (length > wire.size() - offset) { throw ParseError("Offset + length outside wire size"); }
+    if (length > wire.size() - offset) { throw ParseError("PARSE_FIXED: Offset + length outside wire size"); }
 
     // Extract the substring
     std::string result = wire.substr(offset, length);
 
     // Validate substring not empty
-    if (result.empty()) { throw ParseError("Empty substring"); }
+    if (result.empty()) { throw ParseError("PARSE_FIXED: Empty substring"); }
 
     // Advance the offset and return substring
     offset += length; return result;
@@ -43,12 +43,26 @@ std::string Iso8583Parser::parse_fixed(const std::string& wire,
 std::string Iso8583Parser::parse_llvar(const std::string& wire,
                                        std::size_t& offset,
                                        std::size_t maximum) {
-    // TODO 2: Read and validate a TWO-digit decimal length prefix.
-    // Reject non-digits, oversized lengths and truncated values.
-    (void)wire;
-    (void)offset;
-    (void)maximum;
-    throw ParseError("TODO: parse_llvar");
+    
+    // Read length prefix
+    std::string length_prefix = parse_fixed(wire, offset, 2);
+
+    // Validate length prefix not empty
+    if (length_prefix.empty()) { throw ParseError("PARSE_LLVAR: Empty length prefix"); }
+    
+    // Validate length prefix is digits only
+    if (!std::all_of(length_prefix.begin(), length_prefix.end(), ::isdigit)) {
+        throw ParseError("PARSE_LLVAR: Non-digit length prefix");
+    }
+    
+    // Validate length prefix below maximum
+    if (std::stoi(length_prefix) > maximum) {
+        throw ParseError("PARSE_LLVAR: Length prefix above maximum");
+    }
+    
+
+
+    throw ParseError("PARSE_LLVAR: ");
 }
 
 std::string Iso8583Parser::parse_lllvar(const std::string& wire,
