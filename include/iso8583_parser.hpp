@@ -61,7 +61,7 @@ public:
                                     std::size_t& offset,
                                     std::size_t maximum);
 
-    // Extra by Milan, since helper is implemented, and NIBSS has LLLLVAR fields (DE 63)
+    // Extra by Milan, since helper is implemented, and NIBSS has LLLLVAR fields (DE 63, 124)
     static std::string parse_llllvar(const std::string& wire,
                                     std::size_t& offset,
                                     std::size_t maximum);

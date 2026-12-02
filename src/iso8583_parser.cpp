@@ -61,13 +61,68 @@ std::string Iso8583Parser::parse_llllvar(const std::string& wire,
     return variable_helper(wire, offset, maximum, 4, "LLLLVAR");
 }
 
+
+// Hex character to nibble helper
+int bitmap_nibble(char character) {
+    // Substract letter value ('4'-'0' = 52-48 = 4)
+    if (character >= '0' && character <= '9') return character - '0';
+    if (character >= 'A' && character <= 'F') return character - 'A' + 10;
+    if (character >= 'a' && character <= 'f') return character - 'a' + 10;
+    throw ParseError("PARSE_BITMAPS: Non-hex bitmap character");
+}
+
+// Record bitmap helper
+void record_bitmap(const std::string& hex,
+                    int first_data_element,
+                    Iso8583Parser::PresenceMap& present_data_elements) {
+
+    const int weights[] = {8, 4, 2, 1}; // Position weights
+
+    // Iterate through hex characters
+    for (std::size_t character_index = 0; character_index < hex.size(); ++character_index) {
+        
+        // Convert to nibbles
+        int nibble = bitmap_nibble(hex[character_index]);
+
+        // Iterate through 4 bits (for each hex character)
+        for (int bit = 0; bit < 4; ++bit) {
+            if ((nibble & weights[bit]) == 0) continue; // DE not present
+
+            // Start at 1, each hex * 4 (bits), and add current bit
+            int data_element = first_data_element
+                             + static_cast<int>(character_index) * 4
+                             + bit;
+
+            // Bit 1 only means "a secondary bitmap follows". It is not DE1.
+            if (data_element == 1) continue;
+
+            // Data elements marked as present in presence table
+            present_data_elements[static_cast<std::size_t>(data_element)] = true;
+        }
+    }
+}
+
+
 Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
     const std::string& wire, std::size_t& offset) {
-    // TODO 3: Decode primary and optional secondary ASCII-hex bitmaps.
-    // Validate hex characters and guard every read against truncation.
-    (void)wire;
-    (void)offset;
-    throw ParseError("TODO: parse_bitmaps");
+
+    // Store present data elements
+    PresenceMap present_data_elements{};
+    
+    // Read primary bitmap (16 ASCII-hex characters)
+    std::string primary_bitmap = parse_fixed(wire, offset, 16);
+    record_bitmap(primary_bitmap, 1, present_data_elements);
+
+    // Leftmost bit of the primary bitmap: hex 8, 9, or A–F.
+    bool has_secondary = (bitmap_nibble(primary_bitmap[0]) & 8) != 0;
+    if (has_secondary) {
+        // Secondary bitmap (DE 65 to 128).
+        std::string secondary_bitmap = parse_fixed(wire, offset, 16);
+        record_bitmap(secondary_bitmap, 65, present_data_elements);
+    }
+
+    // Return present data elements
+    return present_data_elements;   
 }
 
 ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
