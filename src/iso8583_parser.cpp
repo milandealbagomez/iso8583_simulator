@@ -45,20 +45,20 @@ std::string Iso8583Parser::parse_fixed(const std::string& wire,
 std::string Iso8583Parser::parse_llvar(const std::string& wire,
                                        std::size_t& offset,
                                        std::size_t maximum) {
-    return variable_helper(wire, offset, maximum, 2);
+    return variable_helper(wire, offset, maximum, 2, "LLVAR");
 
 }
 
 std::string Iso8583Parser::parse_lllvar(const std::string& wire,
                                         std::size_t& offset,
                                         std::size_t maximum) {
-    return variable_helper(wire, offset, maximum, 3);
+    return variable_helper(wire, offset, maximum, 3, "LLLVAR");
 }
 
 std::string Iso8583Parser::parse_llllvar(const std::string& wire,
                                         std::size_t& offset,
                                         std::size_t maximum) {
-    return variable_helper(wire, offset, maximum, 4);
+    return variable_helper(wire, offset, maximum, 4, "LLLLVAR");
 }
 
 Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
@@ -85,20 +85,21 @@ ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
 std::string Iso8583Parser::variable_helper(const std::string& wire,
                                             std::size_t& offset,
                                             std::size_t maximum,
-                                            std::size_t length_digits) {
+                                            std::size_t length_digits,
+                                            const char* name) {
     // Read length prefix
     std::string length_prefix = parse_fixed(wire, offset, length_digits);
 
     // Validate length prefix is digits only
     if (!std::all_of(length_prefix.begin(), length_prefix.end(),
                      [](unsigned char c) { return std::isdigit(c) != 0; })) {
-        throw ParseError("PARSE_LLVAR: Non-digit length prefix");
+        throw ParseError(std::string("PARSE_") + name + ": Non-digit length prefix");
     }
 
     // Validate length prefix does not exceed maximum
     std::size_t actual_length = static_cast<std::size_t>(std::stoi(length_prefix));
     if (actual_length > maximum) {
-        throw ParseError("PARSE_LLVAR: Length prefix exceeds maximum");
+        throw ParseError(std::string("PARSE_") + name + ": Length prefix exceeds maximum");
     }
 
     // 0, 00, 000 are valid for variable length fields

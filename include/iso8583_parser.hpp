@@ -84,7 +84,8 @@ private:
     static std::string variable_helper(const std::string& wire,
                                         std::size_t& offset,
                                         std::size_t maximum,
-                                        std::size_t length_digits);
+                                        std::size_t length_digits,
+                                        const char* name);
     FieldTable fields_;
 };
 
