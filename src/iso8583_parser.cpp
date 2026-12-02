@@ -22,13 +22,22 @@ Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
 std::string Iso8583Parser::parse_fixed(const std::string& wire,
                                        std::size_t& offset,
                                        std::size_t length) {
-    // TODO 1: Check the remaining bytes, extract and advance the offset.
-    // Secure coding hint: check 'offset > wire.size()' FIRST. Then compare
-    // 'length > wire.size() - offset' to avoid addition overflow.
-    (void)wire;
-    (void)offset;
-    (void)length;
-    throw ParseError("TODO: parse_fixed");
+
+    // Validate offset inside wire size
+    if (offset > wire.size()) { throw ParseError("Offset outside wire size"); }
+
+    // Validate offset + length inside wire size
+    if (length > wire.size() - offset) { throw ParseError("Offset + length outside wire size"); }
+
+    // Extract the substring
+    std::string result = wire.substr(offset, length);
+
+    // Validate substring not empty
+    if (result.empty()) { throw ParseError("Empty substring"); }
+
+    // Advance the offset and return substring
+    offset += length; return result;
+
 }
 
 std::string Iso8583Parser::parse_llvar(const std::string& wire,
