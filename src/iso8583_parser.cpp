@@ -6,8 +6,7 @@
 
 namespace payment_gateway {
 
-Iso8583Parser::Iso8583Parser(FieldTable fields)
-    : fields_(std::move(fields)) {}
+Iso8583Parser::Iso8583Parser(FieldTable fields) : fields_(std::move(fields)) {}
 
 Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
     FieldTable table{};
@@ -21,9 +20,7 @@ Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
     return table;
 }
 
-std::string Iso8583Parser::parse_fixed(const std::string& wire,
-                                       std::size_t& offset,
-                                       std::size_t length) {
+std::string Iso8583Parser::parse_fixed(const std::string& wire, std::size_t& offset, std::size_t length) {
 
     // Validate offset inside wire size
     if (offset > wire.size()) { throw ParseError("PARSE_FIXED: Offset outside wire size"); }
@@ -39,25 +36,17 @@ std::string Iso8583Parser::parse_fixed(const std::string& wire,
 
     // Advance the offset and return substring
     offset += length; return result;
-
 }
 
-std::string Iso8583Parser::parse_llvar(const std::string& wire,
-                                       std::size_t& offset,
-                                       std::size_t maximum) {
+std::string Iso8583Parser::parse_llvar(const std::string& wire, std::size_t& offset, std::size_t maximum) {
     return variable_helper(wire, offset, maximum, 2, "LLVAR");
-
 }
 
-std::string Iso8583Parser::parse_lllvar(const std::string& wire,
-                                        std::size_t& offset,
-                                        std::size_t maximum) {
+std::string Iso8583Parser::parse_lllvar(const std::string& wire, std::size_t& offset, std::size_t maximum) {
     return variable_helper(wire, offset, maximum, 3, "LLLVAR");
 }
 
-std::string Iso8583Parser::parse_llllvar(const std::string& wire,
-                                        std::size_t& offset,
-                                        std::size_t maximum) {
+std::string Iso8583Parser::parse_llllvar(const std::string& wire, std::size_t& offset, std::size_t maximum) {
     return variable_helper(wire, offset, maximum, 4, "LLLLVAR");
 }
 
@@ -106,8 +95,7 @@ void record_bitmap(const std::string& hex,
 Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
     const std::string& wire, std::size_t& offset) {
 
-    // Store present data elements
-    PresenceMap present_data_elements{};
+    PresenceMap present_data_elements{}; // Store present data elements
     
     // Read primary bitmap (16 ASCII-hex characters)
     std::string primary_bitmap = parse_fixed(wire, offset, 16);
@@ -121,8 +109,7 @@ Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
         record_bitmap(secondary_bitmap, 65, present_data_elements);
     }
 
-    // Return present data elements
-    return present_data_elements;   
+    return present_data_elements; // Return present data elements
 }
 
 ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
@@ -157,13 +144,8 @@ std::string Iso8583Parser::variable_helper(const std::string& wire,
         throw ParseError(std::string("PARSE_") + name + ": Length prefix exceeds maximum");
     }
 
-    // 0, 00, 000 are valid for variable length fields
-    if (actual_length == 0) {
-        return {};
-    }
-
-    // Parse the variable length field
-    return parse_fixed(wire, offset, actual_length);
+    if (actual_length == 0) { return {}; } // 0, 00, 000 are valid for variable length fields
+    return parse_fixed(wire, offset, actual_length); // Parse the variable length field
 }
 
 } // namespace payment_gateway
