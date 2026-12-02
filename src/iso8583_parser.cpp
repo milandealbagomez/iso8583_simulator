@@ -55,6 +55,12 @@ std::string Iso8583Parser::parse_lllvar(const std::string& wire,
     return variable_helper(wire, offset, maximum, 3);
 }
 
+std::string Iso8583Parser::parse_llllvar(const std::string& wire,
+                                        std::size_t& offset,
+                                        std::size_t maximum) {
+    return variable_helper(wire, offset, maximum, 4);
+}
+
 Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
     const std::string& wire, std::size_t& offset) {
     // TODO 3: Decode primary and optional secondary ASCII-hex bitmaps.

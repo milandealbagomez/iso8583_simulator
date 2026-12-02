@@ -61,6 +61,11 @@ public:
                                     std::size_t& offset,
                                     std::size_t maximum);
 
+    // Extra by Milan, since helper is implemented, and NIBSS has LLLLVAR fields (DE 63)
+    static std::string parse_llllvar(const std::string& wire,
+                                    std::size_t& offset,
+                                    std::size_t maximum);
+
     // Task 3: decode a 16-character ASCII-hex primary bitmap. When its
     // first bit is set, read and decode a 16-character secondary bitmap.
     // Update offset past all consumed bitmap characters. Bits are numbered
