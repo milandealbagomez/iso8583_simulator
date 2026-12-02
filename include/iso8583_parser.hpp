@@ -9,7 +9,7 @@ namespace payment_gateway {
 
 // The three wire formats covered in this assignment.
 // 'unused' means that this project has no definition for the DE.
-enum class FieldFormat { unused, fixed, llvar, lllvar };
+enum class FieldFormat { unused, fixed, llvar, lllvar, llllvar };
 
 struct FieldSpec {
     FieldFormat format = FieldFormat::unused;
