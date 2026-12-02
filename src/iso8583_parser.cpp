@@ -11,11 +11,35 @@ Iso8583Parser::Iso8583Parser(FieldTable fields) : fields_(std::move(fields)) {}
 Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
     FieldTable table{};
 
-    // TODO 4: Describe the supported NIBSS Data Elements.
-    // Example syntax (check the specification before entering a DE):
-    // table[3] = {FieldFormat::fixed, 6};
-    // For FIXED, 'maximum' is the exact field width.
-    // For LLVAR/LLLVAR, 'maximum' is the largest allowed data length.
+    // FIXED
+    table[3] = {FieldFormat::fixed, 6}
+    table[4]  = {FieldFormat::fixed, 12};
+    table[7]  = {FieldFormat::fixed, 10};
+    table[11] = {FieldFormat::fixed, 6};
+    table[12] = {FieldFormat::fixed, 6};
+    table[13] = {FieldFormat::fixed, 4};
+    table[14] = {FieldFormat::fixed, 4};
+    table[18] = {FieldFormat::fixed, 4};
+    table[22] = {FieldFormat::fixed, 3};
+    table[25] = {FieldFormat::fixed, 2};
+    table[37] = {FieldFormat::fixed, 12};
+    table[39] = {FieldFormat::fixed, 2};
+    table[41] = {FieldFormat::fixed, 8};
+    table[42] = {FieldFormat::fixed, 15};
+    table[49] = {FieldFormat::fixed, 3};
+
+    // LLVAR
+    table[2] = {FieldFormat::LLVAR, 19}
+    table[32] = {FieldFormat::LLVAR, 11};
+    table[35] = {FieldFormat::LLVAR, 37}
+
+    // LLLVAR
+    table[55]  = {FieldFormat::LLLVAR, 510};
+    table[123] = {FieldFormat::LLLVAR, 15};
+    
+    // LLLLVAR
+    table[63]  = {FieldFormat::LLLLVAR, 9999};
+    table[124] = {FieldFormat::LLLLVAR, 9999};
 
     return table;
 }
