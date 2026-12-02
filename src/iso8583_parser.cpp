@@ -116,8 +116,7 @@ void record_bitmap(const std::string& hex,
 }
 
 
-Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
-    const std::string& wire, std::size_t& offset) {
+Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(const std::string& wire, std::size_t& offset) {
 
     PresenceMap present_data_elements{}; // Store present data elements
     
@@ -148,11 +147,9 @@ ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
     throw ParseError("TODO: parse");
 }
 
-std::string Iso8583Parser::variable_helper(const std::string& wire,
-                                            std::size_t& offset,
-                                            std::size_t maximum,
-                                            std::size_t length_digits,
-                                            const char* name) {
+// Shared helper for LLVAR, LLLVAR & LLLLVAR
+std::string Iso8583Parser::variable_helper(const std::string& wire, std::size_t& offset, std::size_t maximum, std::size_t length_digits, const char* name) {
+    
     // Read length prefix
     std::string length_prefix = parse_fixed(wire, offset, length_digits);
 
