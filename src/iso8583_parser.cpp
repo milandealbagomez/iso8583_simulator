@@ -1,6 +1,8 @@
 #include "iso8583_parser.hpp"
 
 #include <utility>
+#include <cctype>
+#include <algorithm>
 
 namespace payment_gateway {
 
@@ -43,37 +45,14 @@ std::string Iso8583Parser::parse_fixed(const std::string& wire,
 std::string Iso8583Parser::parse_llvar(const std::string& wire,
                                        std::size_t& offset,
                                        std::size_t maximum) {
-    
-    // Read length prefix
-    std::string length_prefix = parse_fixed(wire, offset, 2);
+    return variable_helper(wire, offset, maximum, 2);
 
-    // Validate length prefix not empty
-    if (length_prefix.empty()) { throw ParseError("PARSE_LLVAR: Empty length prefix"); }
-    
-    // Validate length prefix is digits only
-    if (!std::all_of(length_prefix.begin(), length_prefix.end(), ::isdigit)) {
-        throw ParseError("PARSE_LLVAR: Non-digit length prefix");
-    }
-    
-    // Validate length prefix below maximum
-    if (std::stoi(length_prefix) > maximum) {
-        throw ParseError("PARSE_LLVAR: Length prefix above maximum");
-    }
-    
-
-
-    throw ParseError("PARSE_LLVAR: ");
 }
 
 std::string Iso8583Parser::parse_lllvar(const std::string& wire,
                                         std::size_t& offset,
                                         std::size_t maximum) {
-    // TODO 2: Same operation, with a THREE-digit decimal length prefix.
-    // Consider sharing a private helper with parse_llvar.
-    (void)wire;
-    (void)offset;
-    (void)maximum;
-    throw ParseError("TODO: parse_lllvar");
+    return variable_helper(wire, offset, maximum, 3);
 }
 
 Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
@@ -95,6 +74,34 @@ ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
     // 6. Return only a complete ParsedMessage.
     (void)payload;
     throw ParseError("TODO: parse");
+}
+
+std::string Iso8583Parser::variable_helper(const std::string& wire,
+                                            std::size_t& offset,
+                                            std::size_t maximum,
+                                            std::size_t length_digits) {
+    // Read length prefix
+    std::string length_prefix = parse_fixed(wire, offset, length_digits);
+
+    // Validate length prefix is digits only
+    if (!std::all_of(length_prefix.begin(), length_prefix.end(),
+                     [](unsigned char c) { return std::isdigit(c) != 0; })) {
+        throw ParseError("PARSE_LLVAR: Non-digit length prefix");
+    }
+
+    // Validate length prefix does not exceed maximum
+    std::size_t actual_length = static_cast<std::size_t>(std::stoi(length_prefix));
+    if (actual_length > maximum) {
+        throw ParseError("PARSE_LLVAR: Length prefix exceeds maximum");
+    }
+
+    // 0, 00, 000 are valid for variable length fields
+    if (actual_length == 0) {
+        return {};
+    }
+
+    // Parse the variable length field
+    return parse_fixed(wire, offset, actual_length);
 }
 
 } // namespace payment_gateway

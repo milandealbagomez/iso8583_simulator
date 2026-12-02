@@ -76,6 +76,10 @@ public:
     ParsedMessage parse(const std::string& payload) const;
 
 private:
+    static std::string variable_helper(const std::string& wire,
+                                        std::size_t& offset,
+                                        std::size_t maximum,
+                                        std::size_t length_digits);
     FieldTable fields_;
 };
 
