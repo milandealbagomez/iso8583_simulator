@@ -136,15 +136,45 @@ Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(const std::string& wire,
 }
 
 ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
-    // TODO 5:
-    // 1. Extract exactly four bytes of MTI.
-    // 2. Decode bitmap(s).
-    // 3. For each present DE, look up fields_[de].
-    // 4. Dispatch to FIXED, LLVAR or LLLVAR.
-    // 5. Reject unsupported DEs and extra bytes after the last field.
-    // 6. Return only a complete ParsedMessage.
-    (void)payload;
-    throw ParseError("TODO: parse");
+    
+    // 1. Extract exactly 4 bytes of MTI
+    ParsedMessage message{};
+    std::size_t offset = 0;
+    message.mti = parse_fixed(payload, offset, 4);
+
+    // 2. Decode bitmap(s)
+    PresenceMap present_data_elements = parse_bitmaps(payload, offset);
+
+    // 3. Lookup DEs
+    for (std::size_t de = 2; de < fields_.size(); ++de) {
+
+        // Skip DEs not present in bitmap
+        if (!present_data_elements[de]) { continue; }
+
+        // 4. Reject unsupported & unconfigured Data Elements
+        const FieldSpec& spec = fields_[de];
+        if (spec.format == FieldFormat::unused) { throw ParseError(
+            "PARSE: Unsupported Data Element " + std::to_string(de)
+            );
+        }
+
+        // 5. Parse according to the configured field format
+        switch (spec.format) {
+            case FieldFormat::fixed: message.fields[de] = parse_fixed(payload, offset, spec.maximum); break;
+            case FieldFormat::llvar: message.fields[de] = parse_llvar(payload, offset, spec.maximum); break;
+            case FieldFormat::lllvar: message.fields[de] = parse_lllvar(payload, offset, spec.maximum); break;
+            case FieldFormat::unused: throw ParseError("PARSE: Unsupported Data Element " + std::to_string(de));
+        }
+
+        // Mark the field present, including zero-length variable fields
+        message.present[de] = true;
+    }
+
+    // 6. Reject extra bytes after the last Data Element
+    if (offset != payload.size()) { throw ParseError("PARSE: Extra bytes after last data element"); }
+
+    // 7. Return only after entire message validation
+    return message;
 }
 
 // Shared helper for LLVAR, LLLVAR & LLLLVAR
