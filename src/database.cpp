@@ -49,26 +49,68 @@ Database::Database(const std::string& filename) {
 Database::~Database() noexcept { close(); }
 
 
-
-
 Statement Database::prepare(const std::string& sql) {
-    // TODO: sqlite3_prepare_v2; reject trailing SQL beyond one statement.
-    (void)sql;
-    throw DatabaseError("TODO: prepare");
+    if (db_ == nullptr) { throw DatabaseError("PREPARE: Database is not open"); } // Check connection open
+    sqlite3_stmt* statement = nullptr; const char* tail = nullptr; // Pointers for SQL statement and tail
+
+    // Compile SQL query into statement (-1 means determine SQL string length automatically [null terminator])
+    int rc = sqlite3_prepare_v2( db_, sql.c_str(), -1, &statement, &tail );
+
+    // Check SQL statement preparation successfull
+    if (rc != SQLITE_OK) {
+        if (statement != nullptr) { sqlite3_finalize(statement); } // Release statement before error
+        throw DatabaseError(sqlite_error(db_, "PREPARE Failed")); // Notify SQLite prepare error
+    }
+    if (statement == nullptr) { throw DatabaseError("No executable SQL statement"); } // No empty/comments-only SQL
+
+    // Check remaining SQL after first statement (multiple statements could be present)
+    sqlite3_stmt* extra_statement = nullptr;
+    rc = sqlite3_prepare_v2(db_, tail, -1, &extra_statement, nullptr );
+
+    // Determine whether extra statement shall be released
+    if (rc != SQLITE_OK) {
+        if (extra_statement != nullptr) { sqlite3_finalize(extra_statement); } // Release if valid
+        sqlite3_finalize(statement); // Release original
+        throw DatabaseError(sqlite_error(db_, "Invalid trailing SQL")); // Trailing SQL is invalid
+    }
+
+    // Prevent resource leaks, release both prepared statements
+    if (extra_statement != nullptr) {
+        sqlite3_finalize(extra_statement); sqlite3_finalize(statement);
+        throw DatabaseError("Only one SQL statement is allowed per prepare call");
+    }
+    return Statement(statement); // Transfer to Statement object
 }
+
+
+
+
 void Database::execute_trusted(const std::string& sql) {
     // TODO: sqlite3_exec; for fixed, application-controlled SQL only.
     (void)sql;
     throw DatabaseError("TODO: execute trusted SQL");
 }
+
+
+
+
+
 Transaction Database::begin_transaction() {
     // TODO: BEGIN IMMEDIATE; construct a rollback-on-destruction guard.
     throw DatabaseError("TODO: begin transaction");
 }
+
+
+
+
 std::int64_t Database::last_insert_id() const {
     // TODO: sqlite3_last_insert_rowid.
     throw DatabaseError("TODO: last insert id");
 }
+
+
+
+
 int Database::changes() const {
     // TODO: sqlite3_changes.
     throw DatabaseError("TODO: changes");
