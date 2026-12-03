@@ -6,9 +6,16 @@
 
 namespace payment_gateway {
 
+
 // ==============================
 // ---------- DATABASE ----------
 // ==============================
+
+// Close helper function (close connection & clean up database handle)
+void Database::close() noexcept { if (db_ != nullptr) { sqlite3_close_v2(db_); db_ = nullptr; } }
+
+
+// Constructor
 Database::Database(const std::string& filename) {
 
     // rc=Return Code (SQLITE_OK), open (or create) DB, FULLMUTEX= serialized access
@@ -21,24 +28,29 @@ Database::Database(const std::string& filename) {
 
     // Check database connection status and handle errors
     if (rc != SQLITE_OK) {
-        std::string error = db_ ? sqlite3_errmsg(db_) : sqlite3_errstr(rc); // Retrieve error
-        if (db_ != nullptr) { sqlite3_close_v2(db_); db_ = nullptr; }// Close connection & clean up database handle
-        throw DatabaseError("Failed to open database: " + error); // Notify initialization failure
+        // Retrieve error, close and notify initialization failure
+        std::string error = db_ ? sqlite3_errmsg(db_) : sqlite3_errstr(rc);
+        close();
+        throw DatabaseError("Failed to open database: " + error);
     }
 
     // Timeout configuration
     rc = sqlite3_busy_timeout(db_, 5000); // Set to 5 sec (before throwing error)
     if (rc != SQLITE_OK) {
-        std::string error = sqlite3_errmsg(db_); // Retrieve error
-        sqlite3_close_v2(db_); db_ = nullptr; // Close connection & clean up database handle
-        throw DatabaseError("Failed to set SQLite busy timeout: " + error); // Notify timeout setup failure
+        // Retrieve error, close and notify timeout setup failure
+        std::string error = sqlite3_errmsg(db_);
+        close();
+        throw DatabaseError("Failed to set SQLite busy timeout: " + error);
     }
 }
 
 
-Database::~Database() noexcept {
-    // TODO: close the owned connection; ensure all statements finalized first.
-}
+// Destructor
+Database::~Database() noexcept { close(); }
+
+
+
+
 Statement Database::prepare(const std::string& sql) {
     // TODO: sqlite3_prepare_v2; reject trailing SQL beyond one statement.
     (void)sql;
