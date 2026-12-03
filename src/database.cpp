@@ -203,8 +203,11 @@ void Statement::bind(std::string_view name, std::string_view value) {
 
 
 bool Statement::step() {
-    // TODO: sqlite3_step: SQLITE_ROW/SQLITE_DONE/errors.
-    throw DatabaseError("TODO: step");
+    if (statement_ == nullptr) { throw DatabaseError("Cannot step: statement is null"); } // Check statement valid
+    int rc = sqlite3_step(statement_); // Execute statement, advance next result row
+    if (rc == SQLITE_ROW) { return true; } // Read row
+    if (rc == SQLITE_DONE) { return false; } // Statement finished executing (no more rows)
+    throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "Failed to step statement") ); // Execution failed
 }
 
 
