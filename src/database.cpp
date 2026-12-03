@@ -148,10 +148,14 @@ void Statement::bind(int index, std::int64_t value) {
 }
 
 
-void Statement::bind(int index, std::string_view value) {
-    // TODO: sqlite3_bind_text(..., SQLITE_TRANSIENT), length check.
-    (void)index; (void)value;
-    throw DatabaseError("TODO: bind text");
+void Statement::bind(int index, std::int64_t value) {
+    check_bind_index(statement_, index); // Check index parameter valid
+    int rc = sqlite3_bind_int64( statement_, index, static_cast<sqlite3_int64>(value) ); // Bind INT to SQL parameter
+
+    // Throw exception if binding fails
+    if (rc != SQLITE_OK) {
+        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "Failed to bind integer") );
+    }
 }
 
 
