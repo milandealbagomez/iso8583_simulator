@@ -142,27 +142,43 @@ Statement& Statement::operator=(Statement&& other) noexcept {
 
 
 void Statement::bind(int index, std::int64_t value) {
-    // TODO: sqlite3_bind_int64; validate index and return code.
-    (void)index; (void)value;
-    throw DatabaseError("TODO: bind int64");
-}
-
-
-void Statement::bind(int index, std::int64_t value) {
     check_bind_index(statement_, index); // Check index parameter valid
     int rc = sqlite3_bind_int64( statement_, index, static_cast<sqlite3_int64>(value) ); // Bind INT to SQL parameter
 
     // Throw exception if binding fails
     if (rc != SQLITE_OK) {
-        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "Failed to bind integer") );
+        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "BIND_INT: Failed to bind integer") );
+    }
+}
+
+
+void Statement::bind(int index, std::string_view value) {
+    check_bind_index(statement_, index); // Check index parameter valid
+
+    // Check text size within SQLite max int length
+    if (value.size() > static_cast<std::size_t>(
+            std::numeric_limits<int>::max())) {
+        throw DatabaseError("BIND_STRING: Text value is too large for SQLite");
+    }
+
+    // Bind text value to SQL parameter (SQLITE_TRANSIENT: make copy of text)
+    int rc = sqlite3_bind_text( statement_, index, value.data(), static_cast<int>(value.size()), SQLITE_TRANSIENT );
+
+    // Throw exception if binding fails
+    if (rc != SQLITE_OK) {
+        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "BIND_STRING: Failed to bind text") );
     }
 }
 
 
 void Statement::bind_null(int index) {
-    // TODO: sqlite3_bind_null.
-    (void)index;
-    throw DatabaseError("TODO: bind NULL");
+    check_bind_index(statement_, index); // Check index parameter is valid
+    int rc = sqlite3_bind_null(statement_, index); // Bind SQL NULL to parameter
+
+    // Throw exception if binding fails
+    if (rc != SQLITE_OK) {
+        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "BIND_NULL: Failed to bind NULL") );
+    }
 }
 
 
