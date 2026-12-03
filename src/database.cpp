@@ -110,11 +110,9 @@ std::int64_t Database::last_insert_id() const {
 }
 
 
-
-
 int Database::changes() const {
-    // TODO: sqlite3_changes.
-    throw DatabaseError("TODO: changes");
+    if (db_ == nullptr) { throw DatabaseError("CHANGES: database is not open"); } // Check DB open
+    return sqlite3_changes(db_); // Return modified row number (INSERT, UPDATE or DELETE)
 }
 
 
