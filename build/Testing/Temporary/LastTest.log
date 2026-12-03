@@ -1,18 +1,18 @@
-Start testing: Dec 03 19:21 UTC
+Start testing: Dec 03 19:25 UTC
 ----------------------------------------------------------
 1/5 Testing: parser_fixed
 1/5 Test: parser_fixed
 Command: "/workspace/build/parser_tests" "fixed"
 Directory: /workspace/build
-"parser_fixed" start time: Dec 03 19:21 UTC
+"parser_fixed" start time: Dec 03 19:25 UTC
 Output:
 ----------------------------------------------------------
-FAIL fixed: TODO: parse_fixed
+PASS fixed
 <end of output>
 Test time =   0.01 sec
 ----------------------------------------------------------
-Test Failed.
-"parser_fixed" end time: Dec 03 19:21 UTC
+Test Passed.
+"parser_fixed" end time: Dec 03 19:25 UTC
 "parser_fixed" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -20,15 +20,15 @@ Test Failed.
 2/5 Test: parser_llvar
 Command: "/workspace/build/parser_tests" "llvar"
 Directory: /workspace/build
-"parser_llvar" start time: Dec 03 19:21 UTC
+"parser_llvar" start time: Dec 03 19:25 UTC
 Output:
 ----------------------------------------------------------
-FAIL llvar: TODO: parse_llvar
+PASS llvar
 <end of output>
 Test time =   0.01 sec
 ----------------------------------------------------------
-Test Failed.
-"parser_llvar" end time: Dec 03 19:21 UTC
+Test Passed.
+"parser_llvar" end time: Dec 03 19:25 UTC
 "parser_llvar" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -36,15 +36,15 @@ Test Failed.
 3/5 Test: parser_lllvar
 Command: "/workspace/build/parser_tests" "lllvar"
 Directory: /workspace/build
-"parser_lllvar" start time: Dec 03 19:21 UTC
+"parser_lllvar" start time: Dec 03 19:25 UTC
 Output:
 ----------------------------------------------------------
-FAIL lllvar: TODO: parse_lllvar
+PASS lllvar
 <end of output>
 Test time =   0.01 sec
 ----------------------------------------------------------
-Test Failed.
-"parser_lllvar" end time: Dec 03 19:21 UTC
+Test Passed.
+"parser_lllvar" end time: Dec 03 19:25 UTC
 "parser_lllvar" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -52,15 +52,15 @@ Test Failed.
 4/5 Test: parser_bitmap
 Command: "/workspace/build/parser_tests" "bitmap"
 Directory: /workspace/build
-"parser_bitmap" start time: Dec 03 19:21 UTC
+"parser_bitmap" start time: Dec 03 19:25 UTC
 Output:
 ----------------------------------------------------------
-FAIL bitmap: TODO: parse_bitmaps
+PASS bitmap
 <end of output>
 Test time =   0.01 sec
 ----------------------------------------------------------
-Test Failed.
-"parser_bitmap" end time: Dec 03 19:21 UTC
+Test Passed.
+"parser_bitmap" end time: Dec 03 19:25 UTC
 "parser_bitmap" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -68,16 +68,16 @@ Test Failed.
 5/5 Test: parser_message
 Command: "/workspace/build/parser_tests" "message"
 Directory: /workspace/build
-"parser_message" start time: Dec 03 19:21 UTC
+"parser_message" start time: Dec 03 19:25 UTC
 Output:
 ----------------------------------------------------------
-FAIL message: TODO: parse
+PASS message
 <end of output>
-Test time =   0.04 sec
+Test time =   0.01 sec
 ----------------------------------------------------------
-Test Failed.
-"parser_message" end time: Dec 03 19:21 UTC
+Test Passed.
+"parser_message" end time: Dec 03 19:25 UTC
 "parser_message" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 03 19:21 UTC
+End testing: Dec 03 19:25 UTC
