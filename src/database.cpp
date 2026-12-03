@@ -120,58 +120,86 @@ int Database::changes() const {
 // ---------- STATEMENT ----------
 // ===============================
 Statement::Statement(sqlite3_stmt* statement) noexcept : statement_(statement) {}
+
+
 Statement::~Statement() noexcept {
-    // TODO: sqlite3_finalize(statement_). Must not throw.
+    if (statement_ != nullptr) { sqlite3_finalize(statement_); statement_ = nullptr; }
 }
+
+
 Statement::Statement(Statement&& other) noexcept : statement_(other.statement_) {
     other.statement_ = nullptr;
 }
+
+
 Statement& Statement::operator=(Statement&& other) noexcept {
-    // TODO: finalize currently owned statement before taking other's pointer.
-    if (this != &other) { statement_ = other.statement_; other.statement_ = nullptr; }
+    if (this != &other) {
+        if (statement_ != nullptr) { sqlite3_finalize(statement_); } // Avoid self-assignment, release current SQL statement
+        statement_ = other.statement_; other.statement_ = nullptr; // Transfer from other object & clear pointer
+    }
     return *this;
 }
+
+
 void Statement::bind(int index, std::int64_t value) {
     // TODO: sqlite3_bind_int64; validate index and return code.
     (void)index; (void)value;
     throw DatabaseError("TODO: bind int64");
 }
+
+
 void Statement::bind(int index, std::string_view value) {
     // TODO: sqlite3_bind_text(..., SQLITE_TRANSIENT), length check.
     (void)index; (void)value;
     throw DatabaseError("TODO: bind text");
 }
+
+
 void Statement::bind_null(int index) {
     // TODO: sqlite3_bind_null.
     (void)index;
     throw DatabaseError("TODO: bind NULL");
 }
+
+
 void Statement::bind(std::string_view name, std::int64_t value) {
     // TODO: sqlite3_bind_parameter_index; reuse typed positional overload.
     (void)name; (void)value;
     throw DatabaseError("TODO: bind named int64");
 }
+
+
 void Statement::bind(std::string_view name, std::string_view value) {
     // TODO: sqlite3_bind_parameter_index; reuse typed positional overload.
     (void)name; (void)value;
     throw DatabaseError("TODO: bind named text");
 }
+
+
 bool Statement::step() {
     // TODO: sqlite3_step: SQLITE_ROW/SQLITE_DONE/errors.
     throw DatabaseError("TODO: step");
 }
+
+
 std::int64_t Statement::column_int64(int column) const {
     (void)column;
     throw DatabaseError("TODO: column int64");
 }
+
+
 std::string Statement::column_text(int column) const {
     (void)column;
     throw DatabaseError("TODO: column text");
 }
+
+
 bool Statement::column_is_null(int column) const {
     (void)column;
     throw DatabaseError("TODO: column null check");
 }
+
+
 void Statement::reset() {
     // TODO: sqlite3_reset + sqlite3_clear_bindings; check errors.
     throw DatabaseError("TODO: reset");
@@ -185,10 +213,14 @@ Transaction::Transaction(Database& database) : database_(&database), active_(tru
 Transaction::~Transaction() noexcept {
     // TODO: ROLLBACK if active_ (must not throw; log safely if necessary).
 }
+
+
 Transaction::Transaction(Transaction&& other) noexcept
     : database_(other.database_), active_(other.active_) {
     other.database_ = nullptr; other.active_ = false;
 }
+
+
 Transaction& Transaction::operator=(Transaction&& other) noexcept {
     // TODO: rollback own active transaction before taking ownership.
     if (this != &other) {
@@ -197,10 +229,14 @@ Transaction& Transaction::operator=(Transaction&& other) noexcept {
     }
     return *this;
 }
+
+
 void Transaction::commit() {
     // TODO: COMMIT; mark inactive only after successful commit.
     throw DatabaseError("TODO: commit");
 }
+
+
 void Transaction::rollback() {
     // TODO: ROLLBACK; mark inactive after successful rollback.
     throw DatabaseError("TODO: rollback");
