@@ -211,22 +211,13 @@ bool Statement::step() {
 }
 
 
-std::int64_t Statement::column_int64(int column) const {
-    (void)column;
-    throw DatabaseError("TODO: column int64");
-}
+std::int64_t Statement::column_int64(int column) const { (void)column; throw DatabaseError("TODO: column int64"); }
 
 
-std::string Statement::column_text(int column) const {
-    (void)column;
-    throw DatabaseError("TODO: column text");
-}
+std::string Statement::column_text(int column) const { (void)column; throw DatabaseError("TODO: column text"); }
 
 
-bool Statement::column_is_null(int column) const {
-    (void)column;
-    throw DatabaseError("TODO: column null check");
-}
+bool Statement::column_is_null(int column) const { (void)column; throw DatabaseError("TODO: column null check"); }
 
 
 void Statement::reset() {
