@@ -98,20 +98,15 @@ void Database::execute_trusted(const std::string& sql) {
 }
 
 
-
-
-
 Transaction Database::begin_transaction() {
-    // TODO: BEGIN IMMEDIATE; construct a rollback-on-destruction guard.
-    throw DatabaseError("TODO: begin transaction");
+    execute_trusted("BEGIN IMMEDIATE"); // Start a write transaction and reserve lock inmmediately
+    return Transaction(*this);
 }
 
 
-
-
 std::int64_t Database::last_insert_id() const {
-    // TODO: sqlite3_last_insert_rowid.
-    throw DatabaseError("TODO: last insert id");
+    if (db_ == nullptr) { throw DatabaseError("LAST_INSERT_ID: database is not open"); } // Check DB open
+    return static_cast<std::int64_t>( sqlite3_last_insert_rowid(db_) ); // Return Transaction object to lifecycle
 }
 
 
