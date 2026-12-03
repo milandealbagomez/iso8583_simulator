@@ -83,12 +83,18 @@ Statement Database::prepare(const std::string& sql) {
 }
 
 
-
-
 void Database::execute_trusted(const std::string& sql) {
-    // TODO: sqlite3_exec; for fixed, application-controlled SQL only.
-    (void)sql;
-    throw DatabaseError("TODO: execute trusted SQL");
+    if (db_ == nullptr) { throw DatabaseError("EXECUTE_TRUSTED: Database is not open"); } // Check connection open
+    char* error_message = nullptr; // Pointer for error message
+    int rc = sqlite3_exec( db_, sql.c_str(), nullptr, nullptr, &error_message ); // Execute directly
+
+    // Check SQL execution status
+    if (rc != SQLITE_OK) {
+        std::string error = error_message != nullptr ? error_message : sqlite3_errmsg(db_); // Retrieve error
+        sqlite3_free(error_message); // Release error from SQLite memory
+        throw DatabaseError("EXECUTE_TRUSTED: " + error); // Throw exception containing error
+    }
+    sqlite3_free(error_message); // Release error from pointer
 }
 
 
