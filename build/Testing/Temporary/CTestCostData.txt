@@ -1,0 +1,11 @@
+parser_fixed 0 0
+parser_llvar 0 0
+parser_lllvar 0 0
+parser_bitmap 0 0
+parser_message 0 0
+---
+parser_fixed
+parser_llvar
+parser_lllvar
+parser_bitmap
+parser_message
