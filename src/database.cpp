@@ -189,14 +189,16 @@ void Statement::bind(std::string_view name, std::int64_t value) {
 
     // Throw exception if parameter name not found (or not existent)
     if (index == 0) { throw DatabaseError("Unknown SQLite parameter name: " + parameter_name); }
-    bind(index, value); // Bind value using index
+    bind(index, value); // Bind value to index
 }
 
 
 void Statement::bind(std::string_view name, std::string_view value) {
-    // TODO: sqlite3_bind_parameter_index; reuse typed positional overload.
-    (void)name; (void)value;
-    throw DatabaseError("TODO: bind named text");
+    if (statement_ == nullptr) { throw DatabaseError("BIND_strNAME_str_VALUE: statement is null"); } // Check statement valid
+    std::string parameter_name(name); // Convert parameter name to null-terminated string
+    int index = sqlite3_bind_parameter_index( statement_, parameter_name.c_str() ); // Retrieve SQL parameter index
+    if (index == 0) { throw DatabaseError("Invalid parameter name: " + parameter_name); } // Name not found / non-existent
+    bind(index, value); // Bind value to index
 }
 
 
