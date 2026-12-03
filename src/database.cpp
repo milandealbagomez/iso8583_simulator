@@ -1,15 +1,41 @@
 #include "database.hpp"
 
 #include <utility>
+#include <string>
+#include <limits>
 
 namespace payment_gateway {
 
+// ==============================
+// ---------- DATABASE ----------
+// ==============================
 Database::Database(const std::string& filename) {
-    // TODO: sqlite3_open_v2(), busy_timeout, connection failure cleanup.
-    // A connection must belong to one worker. Initialize WAL once for file DB.
-    (void)filename;
-    throw DatabaseError("TODO: open database");
+
+    // rc=Return Code (SQLITE_OK), open (or create) DB, FULLMUTEX= serialized access
+    int rc = sqlite3_open_v2(
+        filename.c_str(),
+        &db_,
+        SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX,
+        nullptr
+    );
+
+    // Check database connection status and handle errors
+    if (rc != SQLITE_OK) {
+        std::string error = db_ ? sqlite3_errmsg(db_) : sqlite3_errstr(rc); // Retrieve error
+        if (db_ != nullptr) { sqlite3_close_v2(db_); db_ = nullptr; }// Close connection & clean up database handle
+        throw DatabaseError("Failed to open database: " + error); // Notify initialization failure
+    }
+
+    // Timeout configuration
+    rc = sqlite3_busy_timeout(db_, 5000); // Set to 5 sec (before throwing error)
+    if (rc != SQLITE_OK) {
+        std::string error = sqlite3_errmsg(db_); // Retrieve error
+        sqlite3_close_v2(db_); db_ = nullptr; // Close connection & clean up database handle
+        throw DatabaseError("Failed to set SQLite busy timeout: " + error); // Notify timeout setup failure
+    }
 }
+
+
 Database::~Database() noexcept {
     // TODO: close the owned connection; ensure all statements finalized first.
 }
@@ -36,6 +62,10 @@ int Database::changes() const {
     throw DatabaseError("TODO: changes");
 }
 
+
+// ===============================
+// ---------- STATEMENT ----------
+// ===============================
 Statement::Statement(sqlite3_stmt* statement) noexcept : statement_(statement) {}
 Statement::~Statement() noexcept {
     // TODO: sqlite3_finalize(statement_). Must not throw.
@@ -94,6 +124,10 @@ void Statement::reset() {
     throw DatabaseError("TODO: reset");
 }
 
+
+// =================================
+// ---------- TRANSACTION ----------
+// =================================
 Transaction::Transaction(Database& database) : database_(&database), active_(true) {}
 Transaction::~Transaction() noexcept {
     // TODO: ROLLBACK if active_ (must not throw; log safely if necessary).

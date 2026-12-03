@@ -148,8 +148,28 @@ CMakeFiles/iso8583_parser.dir/src/iso8583_parser.cpp.o: /workspace/src/iso8583_p
   /usr/include/c++/12/bits/charconv.h \
   /usr/include/c++/12/bits/basic_string.tcc \
   /usr/include/c++/12/utility \
-  /usr/include/c++/12/bits/stl_relops.h
+  /usr/include/c++/12/bits/stl_relops.h \
+  /usr/include/c++/12/algorithm \
+  /usr/include/c++/12/bits/stl_algo.h \
+  /usr/include/c++/12/bits/algorithmfwd.h \
+  /usr/include/c++/12/bits/stl_heap.h \
+  /usr/include/c++/12/bits/stl_tempbuf.h \
+  /usr/include/c++/12/bits/uniform_int_dist.h \
+  /usr/include/c++/12/pstl/glue_algorithm_defs.h \
+  /usr/include/c++/12/pstl/execution_defs.h
 
+
+/usr/include/c++/12/pstl/execution_defs.h:
+
+/usr/include/c++/12/pstl/glue_algorithm_defs.h:
+
+/usr/include/c++/12/bits/stl_tempbuf.h:
+
+/usr/include/c++/12/bits/stl_heap.h:
+
+/usr/include/c++/12/bits/algorithmfwd.h:
+
+/usr/include/c++/12/bits/stl_algo.h:
 
 /usr/include/c++/12/bits/basic_string.tcc:
 
@@ -275,6 +295,8 @@ CMakeFiles/iso8583_parser.dir/src/iso8583_parser.cpp.o: /workspace/src/iso8583_p
 
 /usr/include/c++/12/exception:
 
+/usr/include/c++/12/bits/uniform_int_dist.h:
+
 /usr/include/c++/12/bits/std_abs.h:
 
 /usr/include/c++/12/debug/assertions.h:
@@ -296,6 +318,8 @@ CMakeFiles/iso8583_parser.dir/src/iso8583_parser.cpp.o: /workspace/src/iso8583_p
 /usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
+
+/usr/include/c++/12/algorithm:
 
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
 
