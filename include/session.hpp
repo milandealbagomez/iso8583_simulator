@@ -1,9 +1,13 @@
 #pragma once
 
+#include "database.hpp"
+#include "iso8583_parser.hpp"
+
 #include <boost/asio.hpp>
 #include <array>
 #include <cstddef>
 #include <memory>
+#include <string>
 
 namespace payment_gateway {
 
