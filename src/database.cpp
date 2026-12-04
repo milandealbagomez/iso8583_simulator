@@ -211,10 +211,26 @@ bool Statement::step() {
 }
 
 
-std::int64_t Statement::column_int64(int column) const { (void)column; throw DatabaseError("TODO: column int64"); }
+std::int64_t Statement::column_int64(int column) const {
+    check_column_index(statement_, column); // Validate column index
+    return static_cast<std::int64_t>( sqlite3_column_int64(statement_, column) ); // Retrieve column value (int64)
+}
 
 
-std::string Statement::column_text(int column) const { (void)column; throw DatabaseError("TODO: column text"); }
+std::string Statement::column_text(int column) const {
+    check_column_index(statement_, column); // Validate column index
+
+    const unsigned char* value = sqlite3_column_text(statement_, column);
+
+    if (value == nullptr) { return ""; } // Empty 
+
+    int bytes = sqlite3_column_bytes(statement_, column);
+
+    return std::string(
+        reinterpret_cast<const char*>(value),
+        static_cast<std::size_t>(bytes)
+    );
+}
 
 
 bool Statement::column_is_null(int column) const { (void)column; throw DatabaseError("TODO: column null check"); }
