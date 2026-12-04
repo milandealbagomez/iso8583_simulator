@@ -34,6 +34,21 @@ void check_bind_index(sqlite3_stmt* statement, int index) {
 }
 
 
+// Validate column index
+void check_column_index(sqlite3_stmt* statement, int column) {
+
+    // Validate statement
+    if (statement == nullptr) { throw payment_gateway::DatabaseError("CHECK_COLUMN_INDEX: null statement"); }
+
+    const int count = sqlite3_column_count(statement); // Get total column number
+
+    // Ensure column index within valid range (0 - count)
+    if (column < 0 || column >= count) {
+        throw payment_gateway::DatabaseError("CHECK_COLUMN_INDEX: Invalid column index");
+    }
+}
+
+
 // ==============================
 // ---------- DATABASE ----------
 // ==============================
