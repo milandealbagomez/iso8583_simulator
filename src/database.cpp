@@ -39,7 +39,6 @@ void check_column_index(sqlite3_stmt* statement, int column) {
 
     // Validate statement
     if (statement == nullptr) { throw payment_gateway::DatabaseError("CHECK_COLUMN_INDEX: null statement"); }
-
     const int count = sqlite3_column_count(statement); // Get total column number
 
     // Ensure column index within valid range (0 - count)
