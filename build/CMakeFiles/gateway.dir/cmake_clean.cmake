@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/gateway.dir/src/database.cpp.o"
+  "CMakeFiles/gateway.dir/src/database.cpp.o.d"
   "CMakeFiles/gateway.dir/src/gateway.cpp.o"
   "CMakeFiles/gateway.dir/src/gateway.cpp.o.d"
   "CMakeFiles/gateway.dir/src/logger.cpp.o"

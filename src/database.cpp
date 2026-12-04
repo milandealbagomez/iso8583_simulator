@@ -202,8 +202,17 @@ void Statement::bind(int index, std::string_view value) {
         throw DatabaseError("BIND(STRING): Text value is too large for SQLite");
     }
 
-    // Bind text value to SQL parameter (SQLITE_TRANSIENT: make copy of text)
-    int rc = sqlite3_bind_text( statement_, index, value.data(), static_cast<int>(value.size()), SQLITE_TRANSIENT );
+    // SQLite treats a null pointer as SQL NULL, even when the length is zero.
+    // Use a valid pointer so an empty string is stored as empty text.
+    static constexpr char empty_text[] = "";
+    const char* text = value.empty() ? empty_text : value.data();
+    int rc = sqlite3_bind_text(
+        statement_,
+        index,
+        text,
+        static_cast<int>(value.size()),
+        SQLITE_TRANSIENT
+    );
 
     // Throw exception if binding fails
     if (rc != SQLITE_OK) {

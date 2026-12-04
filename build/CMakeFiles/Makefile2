@@ -113,7 +113,7 @@ clean: CMakeFiles/parser_tests.dir/clean
 CMakeFiles/iso8583_parser.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/iso8583_parser.dir/build.make CMakeFiles/iso8583_parser.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/iso8583_parser.dir/build.make CMakeFiles/iso8583_parser.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/workspace/build/CMakeFiles --progress-num=6,7 "Built target iso8583_parser"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/workspace/build/CMakeFiles --progress-num=7,8 "Built target iso8583_parser"
 .PHONY : CMakeFiles/iso8583_parser.dir/all
 
 # Build rule for subdir invocation for target.
@@ -139,12 +139,12 @@ CMakeFiles/iso8583_parser.dir/clean:
 CMakeFiles/gateway.dir/all: CMakeFiles/iso8583_parser.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gateway.dir/build.make CMakeFiles/gateway.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gateway.dir/build.make CMakeFiles/gateway.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/workspace/build/CMakeFiles --progress-num=1,2,3,4,5 "Built target gateway"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/workspace/build/CMakeFiles --progress-num=1,2,3,4,5,6 "Built target gateway"
 .PHONY : CMakeFiles/gateway.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/gateway.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/build/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/build/CMakeFiles 8
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/gateway.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /workspace/build/CMakeFiles 0
 .PHONY : CMakeFiles/gateway.dir/rule
@@ -893,7 +893,7 @@ CMakeFiles/ContinuousSubmit.dir/clean:
 CMakeFiles/parser_tests.dir/all: CMakeFiles/iso8583_parser.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser_tests.dir/build.make CMakeFiles/parser_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser_tests.dir/build.make CMakeFiles/parser_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/workspace/build/CMakeFiles --progress-num=8,9 "Built target parser_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/workspace/build/CMakeFiles --progress-num=9,10 "Built target parser_tests"
 .PHONY : CMakeFiles/parser_tests.dir/all
 
 # Build rule for subdir invocation for target.

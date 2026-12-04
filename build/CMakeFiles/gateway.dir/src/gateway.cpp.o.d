@@ -1111,5 +1111,6 @@ CMakeFiles/gateway.dir/src/gateway.cpp.o: /workspace/src/gateway.cpp \
  /usr/include/boost/asio/windows/stream_handle.hpp \
  /usr/include/boost/asio/write_at.hpp \
  /usr/include/boost/asio/impl/write_at.hpp /workspace/include/logger.hpp \
- /workspace/include/session.hpp /usr/include/c++/12/thread \
- /usr/include/c++/12/bits/this_thread_sleep.h
+ /workspace/include/session.hpp /workspace/include/database.hpp \
+ /usr/include/sqlite3.h /workspace/include/iso8583_parser.hpp \
+ /usr/include/c++/12/thread /usr/include/c++/12/bits/this_thread_sleep.h

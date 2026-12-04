@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/workspace/include
 
-CXX_FLAGS = -Wall -Wextra -Wpedantic -Wconversion
+CXX_FLAGS = -Wall -Wextra -Wpedantic -Wconversion -std=c++17
 

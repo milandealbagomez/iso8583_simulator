@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/workspace/src/database.cpp" "CMakeFiles/gateway.dir/src/database.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/database.cpp.o.d"
   "/workspace/src/gateway.cpp" "CMakeFiles/gateway.dir/src/gateway.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/gateway.cpp.o.d"
   "/workspace/src/logger.cpp" "CMakeFiles/gateway.dir/src/logger.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/logger.cpp.o.d"
   "/workspace/src/main.cpp" "CMakeFiles/gateway.dir/src/main.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/main.cpp.o.d"
