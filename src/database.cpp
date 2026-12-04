@@ -219,13 +219,11 @@ std::int64_t Statement::column_int64(int column) const {
 
 std::string Statement::column_text(int column) const {
     check_column_index(statement_, column); // Validate column index
+    const unsigned char* value = sqlite3_column_text(statement_, column); // Column value as UTF-8 text
+    if (value == nullptr) { return ""; } // Return empty string if column contains NULL
+    int bytes = sqlite3_column_bytes(statement_, column); // Retrieve length in bytes
 
-    const unsigned char* value = sqlite3_column_text(statement_, column);
-
-    if (value == nullptr) { return ""; } // Empty 
-
-    int bytes = sqlite3_column_bytes(statement_, column);
-
+    // Convert text into C++ string
     return std::string(
         reinterpret_cast<const char*>(value),
         static_cast<std::size_t>(bytes)
