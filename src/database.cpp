@@ -20,8 +20,18 @@ std::string sqlite_error(sqlite3* db, const std::string& operation) {
 }
 
 
+// Validate index parameter
+void check_bind_index(sqlite3_stmt* statement, int index) {
 
+    // Validate statement
+    if (statement == nullptr) { throw payment_gateway::DatabaseError("CHECK_BIND_INDEX: null statement"); }
+    const int count = sqlite3_bind_parameter_count(statement); // Get total SQL parameter number
 
+    // Ensure index parameter within valid range (1 to count)
+    if (index < 1 || index > count) {
+        throw payment_gateway::DatabaseError("CHECK_BIND_INDEX: Invalid index");
+    }
+}
 
 
 // ==============================
