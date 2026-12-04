@@ -304,8 +304,10 @@ void Transaction::commit() {
 
 
 void Transaction::rollback() {
-    // TODO: ROLLBACK; mark inactive after successful rollback.
-    throw DatabaseError("TODO: rollback");
+    if (!active_ || database_ == nullptr) { throw DatabaseError("ROLLBACK: INACTIVE"); } // Check transaction=active & DB!=nullptr
+    database_->execute_trusted("ROLLBACK"); // Rollback & discard uncommited changes
+    active_ = false; // Mark as inactive
 }
+
 
 } // namespace payment_gateway
