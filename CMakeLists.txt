@@ -17,7 +17,8 @@ target_compile_options(gateway PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
 target_include_directories(gateway PRIVATE include)
 find_package(Threads REQUIRED)
 find_package(Boost REQUIRED COMPONENTS system)
-target_link_libraries(gateway PRIVATE Threads::Threads Boost::system)
+find_package(SQLite3 REQUIRED)
+target_link_libraries(gateway PRIVATE Threads::Threads Boost::system SQLite::SQLite3)
 
 # The gateway remains the working Day 2 reference. The new parser is a
 # separate component until the student completes Task 5 integration.
