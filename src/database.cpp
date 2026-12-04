@@ -7,13 +7,20 @@
 namespace payment_gateway {
 
 
+// ======================================
+// ---------- HELPER FUNCTIONS ----------
+// ======================================
+
+void Database::close() noexcept { sqlite3_close_v2(db_); db_ = nullptr; } // Close connection & clean DB
+
+
+
+
+
+
 // ==============================
 // ---------- DATABASE ----------
 // ==============================
-
-// Close helper function (close connection & clean up database handle)
-void Database::close() noexcept { sqlite3_close_v2(db_); db_ = nullptr; }
-
 
 // Constructor
 Database::Database(const std::string& filename) {
