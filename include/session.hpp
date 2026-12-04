@@ -18,7 +18,7 @@ using tcp = asio::ip::tcp;
 // Only its own worker thread runs its Asio callbacks; no network mutex needed.
 class Session : public std::enable_shared_from_this<Session> {
 public:
-    Session(asio::io_context& io, tcp::endpoint destination);
+    Session(asio::io_context& io, tcp::endpoint destination, const std::string& database_path);
 
     tcp::socket& client(); // Used once to adopt the accepted client socket.
     void start();          // Connect to authorizer and start both read loops.
@@ -33,6 +33,7 @@ private:
     tcp::socket client_;
     tcp::socket authorizer_;
     tcp::endpoint destination_;
+    Database database_;
 
     // Different buffers prevent a write in one direction from overwriting
     // the bytes still being sent in the opposite direction.
@@ -45,6 +46,6 @@ private:
 
 // Worker entry point: owns a new Asio event loop and a single Session.
 // fd is a native descriptor transferred from Gateway::run().
-void serve_client(tcp::socket::native_handle_type fd, tcp::endpoint destination);
+void serve_client(tcp::socket::native_handle_type fd, tcp::endpoint destination, const std::string& database_path);
 
 } // namespace payment_gateway
