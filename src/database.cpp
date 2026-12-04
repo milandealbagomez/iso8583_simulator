@@ -14,6 +14,12 @@ namespace payment_gateway {
 void Database::close() noexcept { sqlite3_close_v2(db_); db_ = nullptr; } // Close connection & clean DB
 
 
+// Error builder (operation name & SQLite error description)
+std::string sqlite_error(sqlite3* db, const std::string& operation) {
+    return operation + ": " + (db != nullptr ? sqlite3_errmsg(db) : "SQLITE_ERROR");
+}
+
+
 
 
 
