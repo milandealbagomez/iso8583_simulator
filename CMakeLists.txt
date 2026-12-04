@@ -1,6 +1,15 @@
 cmake_minimum_required(VERSION 3.16)
 project(iso8583_day03_gateway LANGUAGES CXX)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_package(Threads REQUIRED)
+find_package(Boost REQUIRED COMPONENTS system)
+find_package(SQLite3 REQUIRED)
+
+
 add_library(iso8583_parser STATIC src/iso8583_parser.cpp)
 target_compile_features(iso8583_parser PUBLIC cxx_std_17)
 target_compile_options(iso8583_parser PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
@@ -11,13 +20,12 @@ add_executable(gateway
     src/gateway.cpp
     src/session.cpp
     src/logger.cpp
+    src/database.cpp
 )
+
 target_compile_features(gateway PRIVATE cxx_std_17)
 target_compile_options(gateway PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
 target_include_directories(gateway PRIVATE include)
-find_package(Threads REQUIRED)
-find_package(Boost REQUIRED COMPONENTS system)
-find_package(SQLite3 REQUIRED)
 target_link_libraries(gateway PRIVATE Threads::Threads Boost::system SQLite::SQLite3)
 
 # The gateway remains the working Day 2 reference. The new parser is a
