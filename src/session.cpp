@@ -7,10 +7,12 @@
 
 namespace payment_gateway {
 
-Session::Session(asio::io_context& io, tcp::endpoint destination)
-    : client_(io), authorizer_(io), destination_(destination) {}
+Session::Session(asio::io_context& io, tcp::endpoint destination, const std::string& database_path)
+    : client_(io), authorizer_(io), destination_(destination), database_(database_path) {}
+
 
 tcp::socket& Session::client() { return client_; }
+
 
 void Session::start() {
     boost::system::error_code error;
@@ -25,6 +27,7 @@ void Session::start() {
     read_client();
     read_authorizer();
 }
+
 
 void Session::read_client() {
     // The callback might execute after this function returns. Holding self
@@ -54,6 +57,7 @@ void Session::read_client() {
         });
 }
 
+
 void Session::read_authorizer() {
     // Same algorithm, but for bytes travelling toward the client.
     auto self = shared_from_this();
@@ -77,6 +81,7 @@ void Session::read_authorizer() {
         });
 }
 
+
 void Session::half_close(tcp::socket& socket) {
     // TCP supports shutting down only the sending half of a connection.
     // The other peer may still need to send its final response.
@@ -84,9 +89,11 @@ void Session::half_close(tcp::socket& socket) {
     socket.shutdown(tcp::socket::shutdown_send, ignored);
 }
 
+
 void Session::finish_if_done() {
     if (client_eof_ && authorizer_eof_) stop();
 }
+
 
 void Session::stop() {
     if (stopped_) return;
@@ -97,12 +104,13 @@ void Session::stop() {
     // RAII: Session and its sockets are destroyed after the last callback.
 }
 
-void serve_client(tcp::socket::native_handle_type fd, tcp::endpoint destination) {
+
+void serve_client(tcp::socket::native_handle_type fd, tcp::endpoint destination, const std::string& database_path) {
     try {
         // This event loop belongs to ONE client. Other client sessions do
         // not share it, so callbacks do not need locks for socket access.
         asio::io_context io;
-        auto session = std::make_shared<Session>(io, destination);
+        auto session = std::make_shared<Session>(io, destination, database_path);
 
         boost::system::error_code error;
         session->client().assign(tcp::v4(), fd, error);
