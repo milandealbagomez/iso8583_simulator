@@ -26,6 +26,12 @@ public:
 private:
     void read_client();
     void read_authorizer();
+
+    // Inspect complete length-prefixed frames without changing forwarded bytes.
+    void inspect_client_bytes(const char* data, std::size_t size);
+    void inspect_authorizer_bytes(const char* data, std::size_t size);
+    void process_frame(const std::string& payload, bool from_client);
+
     static void half_close(tcp::socket& socket);
     void finish_if_done();
     void stop();
@@ -39,6 +45,11 @@ private:
     // the bytes still being sent in the opposite direction.
     std::array<char, 16384> to_authorizer_{};
     std::array<char, 16384> to_client_{};
+
+    // Separate inspection buffers for each TCP direction.
+    std::string client_inspection_;
+    std::string authorizer_inspection_;
+
     bool client_eof_ = false;
     bool authorizer_eof_ = false;
     bool stopped_ = false;
