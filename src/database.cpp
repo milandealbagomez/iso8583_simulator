@@ -236,9 +236,25 @@ bool Statement::column_is_null(int column) const {
     return sqlite3_column_type(statement_, column) == SQLITE_NULL; // Bool on whether value is NULL
 }
 
+
 void Statement::reset() {
-    // TODO: sqlite3_reset + sqlite3_clear_bindings; check errors.
-    throw DatabaseError("TODO: reset");
+    if (statement_ == nullptr) { throw DatabaseError("RESET: statement is null"); } // Validate prepared statement
+    int reset_rc = sqlite3_reset(statement_); // Reset statement to execute again
+    int clear_rc = sqlite3_clear_bindings(statement_); // Clear parameters
+
+    // Resetting fail handling
+    if (reset_rc != SQLITE_OK) {
+        throw DatabaseError(
+            sqlite_error(sqlite3_db_handle(statement_), "RESET: Failed to reset statement")
+        );
+    }
+
+    // Binding clearing fail handling
+    if (clear_rc != SQLITE_OK) {
+        throw DatabaseError(
+            sqlite_error(sqlite3_db_handle(statement_), "RESET: Failed to clear bindings")
+        );
+    }
 }
 
 
