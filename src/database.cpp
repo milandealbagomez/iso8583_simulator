@@ -31,7 +31,7 @@ Database::Database(const std::string& filename) {
         // Retrieve error, close and notify initialization failure
         std::string error = db_ ? sqlite3_errmsg(db_) : sqlite3_errstr(rc);
         close();
-        throw DatabaseError("Failed to open database: " + error);
+        throw DatabaseError("DATABASE: Failed to open database: " + error);
     }
 
     // Timeout configuration
@@ -40,7 +40,7 @@ Database::Database(const std::string& filename) {
         // Retrieve error, close and notify timeout setup failure
         std::string error = sqlite3_errmsg(db_);
         close();
-        throw DatabaseError("Failed to set SQLite busy timeout: " + error);
+        throw DatabaseError("DATABASE: Failed to set SQLite busy timeout: " + error);
     }
 }
 
@@ -59,9 +59,9 @@ Statement Database::prepare(const std::string& sql) {
     // Check SQL statement preparation successfull
     if (rc != SQLITE_OK) {
         if (statement != nullptr) { sqlite3_finalize(statement); } // Release statement before error
-        throw DatabaseError(sqlite_error(db_, "PREPARE Failed")); // Notify SQLite prepare error
+        throw DatabaseError(sqlite_error(db_, "PREPARE: Failed")); // Notify SQLite prepare error
     }
-    if (statement == nullptr) { throw DatabaseError("No executable SQL statement"); } // No empty/comments-only SQL
+    if (statement == nullptr) { throw DatabaseError("PREPARE: No executable SQL statement"); } // No empty/comments-only SQL
 
     // Check remaining SQL after first statement (multiple statements could be present)
     sqlite3_stmt* extra_statement = nullptr;
@@ -71,13 +71,13 @@ Statement Database::prepare(const std::string& sql) {
     if (rc != SQLITE_OK) {
         if (extra_statement != nullptr) { sqlite3_finalize(extra_statement); } // Release if valid
         sqlite3_finalize(statement); // Release original
-        throw DatabaseError(sqlite_error(db_, "Invalid trailing SQL")); // Trailing SQL is invalid
+        throw DatabaseError(sqlite_error(db_, "PREPARE: Invalid trailing SQL")); // Trailing SQL is invalid
     }
 
     // Prevent resource leaks, release both prepared statements
     if (extra_statement != nullptr) {
         sqlite3_finalize(extra_statement); sqlite3_finalize(statement);
-        throw DatabaseError("Only one SQL statement is allowed per prepare call");
+        throw DatabaseError("PREPARE: Only one SQL statement is allowed per prepare call");
     }
     return Statement(statement); // Transfer to Statement object
 }
@@ -147,7 +147,7 @@ void Statement::bind(int index, std::int64_t value) {
 
     // Throw exception if binding fails
     if (rc != SQLITE_OK) {
-        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "BIND_INT: Failed to bind integer") );
+        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "BIND(INT): Failed to bind integer") );
     }
 }
 
@@ -158,7 +158,7 @@ void Statement::bind(int index, std::string_view value) {
     // Check text size within SQLite max int length
     if (value.size() > static_cast<std::size_t>(
             std::numeric_limits<int>::max())) {
-        throw DatabaseError("BIND_STRING: Text value is too large for SQLite");
+        throw DatabaseError("BIND(STRING): Text value is too large for SQLite");
     }
 
     // Bind text value to SQL parameter (SQLITE_TRANSIENT: make copy of text)
@@ -166,7 +166,7 @@ void Statement::bind(int index, std::string_view value) {
 
     // Throw exception if binding fails
     if (rc != SQLITE_OK) {
-        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "BIND_STRING: Failed to bind text") );
+        throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "BIND(STRING): Failed to bind text") );
     }
 }
 
@@ -183,31 +183,31 @@ void Statement::bind_null(int index) {
 
 
 void Statement::bind(std::string_view name, std::int64_t value) {
-    if (statement_ == nullptr) { throw DatabaseError("Cannot bind: statement is null"); } // Check statement valid
+    if (statement_ == nullptr) { throw DatabaseError("BIND(STR_INT64): statement is null"); } // Check statement valid
     std::string parameter_name(name); // Convert parameter name to null-terminated string
     int index = sqlite3_bind_parameter_index( statement_, parameter_name.c_str() ); // Retrieve SQL parameter index
 
     // Throw exception if parameter name not found (or not existent)
-    if (index == 0) { throw DatabaseError("Unknown SQLite parameter name: " + parameter_name); }
+    if (index == 0) { throw DatabaseError("BIND(STR_INT64): Unknown SQLite parameter name: " + parameter_name); }
     bind(index, value); // Bind value to index
 }
 
 
 void Statement::bind(std::string_view name, std::string_view value) {
-    if (statement_ == nullptr) { throw DatabaseError("BIND_strNAME_str_VALUE: statement is null"); } // Check statement valid
+    if (statement_ == nullptr) { throw DatabaseError("BIND(STR_STR): statement is null"); } // Check statement valid
     std::string parameter_name(name); // Convert parameter name to null-terminated string
     int index = sqlite3_bind_parameter_index( statement_, parameter_name.c_str() ); // Retrieve SQL parameter index
-    if (index == 0) { throw DatabaseError("Invalid parameter name: " + parameter_name); } // Name not found / non-existent
+    if (index == 0) { throw DatabaseError("BIND(STR_STR): Invalid parameter name: " + parameter_name); } // Name not found / non-existent
     bind(index, value); // Bind value to index
 }
 
 
 bool Statement::step() {
-    if (statement_ == nullptr) { throw DatabaseError("Cannot step: statement is null"); } // Check statement valid
+    if (statement_ == nullptr) { throw DatabaseError("STEP: statement is null"); } // Check statement valid
     int rc = sqlite3_step(statement_); // Execute statement, advance next result row
     if (rc == SQLITE_ROW) { return true; } // Read row
     if (rc == SQLITE_DONE) { return false; } // Statement finished executing (no more rows)
-    throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "Failed to step statement") ); // Execution failed
+    throw DatabaseError( sqlite_error(sqlite3_db_handle(statement_), "STEP: Failed statement") ); // Execution failed
 }
 
 
@@ -231,8 +231,10 @@ std::string Statement::column_text(int column) const {
 }
 
 
-bool Statement::column_is_null(int column) const { (void)column; throw DatabaseError("TODO: column null check"); }
-
+bool Statement::column_is_null(int column) const {
+    check_column_index(statement_, column); // Validate column index
+    return sqlite3_column_type(statement_, column) == SQLITE_NULL; // Bool on whether value is NULL
+}
 
 void Statement::reset() {
     // TODO: sqlite3_reset + sqlite3_clear_bindings; check errors.
