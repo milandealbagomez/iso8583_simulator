@@ -297,8 +297,9 @@ Transaction& Transaction::operator=(Transaction&& other) noexcept {
 
 
 void Transaction::commit() {
-    // TODO: COMMIT; mark inactive only after successful commit.
-    throw DatabaseError("TODO: commit");
+    if (!active_ || database_ == nullptr) { throw DatabaseError("COMMIT: inactive"); } // Check transaction=active & DB!=nullptr
+    database_->execute_trusted("COMMIT"); // Commit and apply changes
+    active_ = false; // Mark transaction as inactive
 }
 
 
