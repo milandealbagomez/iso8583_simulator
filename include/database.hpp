@@ -36,6 +36,7 @@ public:
 private:
     friend class Statement;
     friend class Transaction;
+    void close() noexcept;
     sqlite3* db_ = nullptr;
 };
 
