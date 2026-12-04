@@ -4,6 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <cstdlib>
 
 namespace {
 
@@ -32,13 +33,13 @@ payment_gateway::Gateway::tcp::endpoint parse_endpoint(const std::string& text) 
 } // namespace
 
 int main(int argc, char* argv[]) {
-    if (argc != 3) {
-        std::cerr << "Usage: gateway LISTEN_IPV4:PORT AUTHORIZER_IPV4:PORT\n";
-        return 2;
-    }
-
+    if (argc != 3) { std::cerr << "Usage: gateway LISTEN_IPV4:PORT AUTHORIZER_IPV4:PORT\n"; return 2; }
     try {
-        payment_gateway::Gateway gateway(parse_endpoint(argv[1]), parse_endpoint(argv[2]));
+        const char* database_path = std::getenv("ISO8583_DB_PATH");
+        if (database_path == nullptr || database_path[0] == '\0') {
+            throw std::runtime_error("ISO8583_DB_PATH environment variable is required");
+        }
+        payment_gateway::Gateway gateway( parse_endpoint(argv[1]), parse_endpoint(argv[2]), database_path );
         gateway.run();
     } catch (const std::exception& error) {
         std::cerr << "gateway: " << error.what() << '\n';

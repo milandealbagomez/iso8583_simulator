@@ -1,6 +1,7 @@
 #pragma once
 
 #include <boost/asio.hpp>
+#include <string>
 
 namespace payment_gateway {
 
@@ -10,13 +11,14 @@ class Gateway {
 public:
     using tcp = boost::asio::ip::tcp;
 
-    Gateway(tcp::endpoint listen_address, tcp::endpoint authorizer_address);
+    Gateway(tcp::endpoint listen_address, tcp::endpoint authorizer_address, std::string database_path);
     void run(); // Run the listener until the process is stopped.
 
 private:
     boost::asio::io_context io_;
     tcp::acceptor acceptor_;
     tcp::endpoint authorizer_address_;
+    std::string database_path_;
 };
 
 } // namespace payment_gateway

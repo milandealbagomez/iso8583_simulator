@@ -5,11 +5,12 @@
 #include <string>
 #include <thread>
 #include <unistd.h> // close() if creating a worker thread fails
+#include <utility>
 
 namespace payment_gateway {
 
-Gateway::Gateway(tcp::endpoint listen_address, tcp::endpoint authorizer_address)
-    : acceptor_(io_), authorizer_address_(authorizer_address) {
+Gateway::Gateway(tcp::endpoint listen_address, tcp::endpoint authorizer_address, std::string database_path)
+    : acceptor_(io_), authorizer_address_(authorizer_address), database_path_(std::move(database_path)) {
     acceptor_.open(tcp::v4());
     acceptor_.set_option(tcp::acceptor::reuse_address(true));
     acceptor_.bind(listen_address);
@@ -38,7 +39,7 @@ void Gateway::run() {
             continue;
         }
         try {
-            std::thread(serve_client, fd, authorizer_address_).detach();
+            std::thread( serve_client, fd, authorizer_address_, database_path_ ).detach();
         } catch (...) {
             ::close(fd); // No worker exists to own this descriptor.
             throw;
