@@ -281,12 +281,18 @@ Transaction::Transaction(Transaction&& other) noexcept
 
 
 Transaction& Transaction::operator=(Transaction&& other) noexcept {
-    // TODO: rollback own active transaction before taking ownership.
+
+    // Prevent self-assignment
     if (this != &other) {
-        database_ = other.database_; active_ = other.active_;
-        other.database_ = nullptr; other.active_ = false;
+
+        // Roll back current transaction (if still active)
+        if (active_ && database_ != nullptr && database_->db_ != nullptr) {
+            sqlite3_exec( database_->db_, "ROLLBACK", nullptr, nullptr, nullptr );
+        }
+        database_ = other.database_; active_ = other.active_; // Transfer ownership from other object
+        other.database_ = nullptr; other.active_ = false; // Clear source object (prevent transaction management)
     }
-    return *this;
+    return *this; // Return current object
 }
 
 
