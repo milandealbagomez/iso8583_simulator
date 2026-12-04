@@ -262,8 +262,15 @@ void Statement::reset() {
 // ---------- TRANSACTION ----------
 // =================================
 Transaction::Transaction(Database& database) : database_(&database), active_(true) {}
+
+
 Transaction::~Transaction() noexcept {
-    // TODO: ROLLBACK if active_ (must not throw; log safely if necessary).
+
+    // Rollback (transaction=active, DB=open) (database_->db_ means (*database_).db_, pointer to class member)
+    if (active_ && database_ != nullptr && database_->db_ != nullptr) {
+        sqlite3_exec( database_->db_, "ROLLBACK", nullptr, nullptr, nullptr );
+        active_ = false; // Mark transaction as inactive
+    }
 }
 
 
