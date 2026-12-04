@@ -12,12 +12,13 @@ namespace payment_gateway {
 // ==============================
 
 // Close helper function (close connection & clean up database handle)
-void Database::close() noexcept { if (db_ != nullptr) { sqlite3_close_v2(db_); db_ = nullptr; } }
+void Database::close() noexcept { sqlite3_close_v2(db_); db_ = nullptr; }
 
 
 // Constructor
 Database::Database(const std::string& filename) {
 
+    // Validate database connection (otherwise retrieve error, close and notify connection failure)
     // rc=Return Code (SQLITE_OK), open (or create) DB, FULLMUTEX= serialized access
     int rc = sqlite3_open_v2(
         filename.c_str(),
@@ -25,28 +26,31 @@ Database::Database(const std::string& filename) {
         SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX,
         nullptr
     );
-
-    // Check database connection status and handle errors
     if (rc != SQLITE_OK) {
-        // Retrieve error, close and notify initialization failure
-        std::string error = db_ ? sqlite3_errmsg(db_) : sqlite3_errstr(rc);
-        close();
-        throw DatabaseError("DATABASE: Failed to open database: " + error);
+        std::string error = db_ ? sqlite3_errmsg(db_) : sqlite3_errstr(rc); // Retrieve error
+        if (db_ != nullptr) { close(); } // Close
+        throw DatabaseError("DATABASE: Failed to open database: " + error); // Throw error
     }
 
-    // Timeout configuration
+    // Timeout configuration (otherwise retrieve error, close and notify timeout setup failure)
     rc = sqlite3_busy_timeout(db_, 5000); // Set to 5 sec (before throwing error)
     if (rc != SQLITE_OK) {
-        // Retrieve error, close and notify timeout setup failure
-        std::string error = sqlite3_errmsg(db_);
-        close();
-        throw DatabaseError("DATABASE: Failed to set SQLite busy timeout: " + error);
+        std::string error = sqlite3_errmsg(db_); // Retrieve error
+        if (db_ != nullptr){ close(); } // Close
+        throw DatabaseError("DATABASE: Failed to set SQLite busy timeout: " + error); // Throw error
+    }
+
+    // Enable foreign key connection (otherwise close and throw error)
+    rc = sqlite3_exec( db_, "PRAGMA foreign_keys = ON", nullptr, nullptr, nullptr );
+    if (rc != SQLITE_OK) {
+        std::string error = sqlite_error( db_, "DATABASE: Enabling foreign keys failed" ); // Foreign keys not enabled
+        close(); throw DatabaseError(error); // Close and throw error
     }
 }
 
 
 // Destructor
-Database::~Database() noexcept { close(); }
+Database::~Database() noexcept { if (db_ != nullptr) { close(); } }
 
 
 Statement Database::prepare(const std::string& sql) {
