@@ -1,0 +1,33 @@
+/workspace/gateway/src/session.cpp
+line 303
+
+try {
+    record_transaction(request,"request");
+    record_transaction(response,"response"); // Before: record_transaction(response,"request"); Bug fixed
+}
+
+command verification:
+
+root@2a3acb152d2b:/workspace# cmake --build build -j2
+[ 18%] Built target iso8583_parser
+[ 36%] Built target database
+[ 54%] Built target test_parser
+[ 63%] Building CXX object CMakeFiles/gateway.dir/src/session.cpp.o
+[ 72%] Linking CXX executable gateway
+[100%] Built target gateway
+root@2a3acb152d2b:/workspace# ctest --test-dir build --output-on-failure
+Internal ctest changing into directory: /workspace/build
+Test project /workspace/build
+    Start 1: parser_complete
+1/1 Test #1: parser_complete ..................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+root@2a3acb152d2b:/workspace# python3 week11/day01/test_acceptance.py build/gateway gateway/schema.sql --scenario normal
+PASS normal: ISO responses, routing and persistence
+root@2a3acb152d2b:/workspace# python3 week11/day01/test_acceptance.py build/gateway gateway/schema.sql --scenario local
+PASS local: ISO responses, routing and persistence
+root@2a3acb152d2b:/workspace# 
+
+

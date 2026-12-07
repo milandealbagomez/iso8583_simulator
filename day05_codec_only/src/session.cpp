@@ -407,8 +407,8 @@ tcp::socket& Session::client() {
 }
 
 void Session::start() {
-    // Read client traffic immediately. Locally rejected transactions do not
-    // need an upstream connection at all.
+    record_transaction(request,"request");
+    record_transaction(response,"response");
     read_client();
 }
 
