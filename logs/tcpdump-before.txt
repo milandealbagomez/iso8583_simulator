@@ -1,0 +1,32 @@
+2026-12-09 16:35:10.327792 IP (tos 0x0, ttl 64, id 61968, offset 0, flags [DF], proto TCP (6), length 60)
+    127.0.0.1.54184 > 127.0.0.1.8584: Flags [S], cksum 0xfe30 (incorrect -> 0x81ee), seq 2634294956, win 65495, options [mss 65495,sackOK,TS val 3431942303 ecr 0,nop,wscale 10], length 0
+2026-12-09 16:35:10.327811 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    127.0.0.1.8584 > 127.0.0.1.54184: Flags [S.], cksum 0xfe30 (incorrect -> 0x30e5), seq 1269924353, ack 2634294957, win 65483, options [mss 65495,sackOK,TS val 1151614637 ecr 3431942303,nop,wscale 10], length 0
+2026-12-09 16:35:10.327823 IP (tos 0x0, ttl 64, id 61969, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.54184 > 127.0.0.1.8584: Flags [.], cksum 0xfe28 (incorrect -> 0x5964), seq 1, ack 1, win 64, options [nop,nop,TS val 3431942303 ecr 1151614637], length 0
+2026-12-09 16:35:10.328872 IP (tos 0x0, ttl 64, id 61970, offset 0, flags [DF], proto TCP (6), length 114)
+    127.0.0.1.54184 > 127.0.0.1.8584: Flags [P.], seq 1:63, ack 1, win 64, options [nop,nop,TS val 3431942304 ecr 1151614637], length 62
+2026-12-09 16:35:10.328902 IP (tos 0x0, ttl 64, id 44673, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.8584 > 127.0.0.1.54184: Flags [.], cksum 0xfe28 (incorrect -> 0x5924), seq 1, ack 63, win 64, options [nop,nop,TS val 1151614638 ecr 3431942304], length 0
+2026-12-09 16:35:10.329217 IP (tos 0x0, ttl 64, id 40121, offset 0, flags [DF], proto TCP (6), length 60)
+    127.0.0.1.57986 > 127.0.0.1.8583: Flags [S], cksum 0xfe30 (incorrect -> 0x23f0), seq 1054146093, win 65495, options [mss 65495,sackOK,TS val 3834513012 ecr 0,nop,wscale 10], length 0
+2026-12-09 16:35:10.329262 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    127.0.0.1.8583 > 127.0.0.1.57986: Flags [S.], cksum 0xfe30 (incorrect -> 0x79cd), seq 47792776, ack 1054146094, win 65483, options [mss 65495,sackOK,TS val 843657843 ecr 3834513012,nop,wscale 10], length 0
+2026-12-09 16:35:10.329277 IP (tos 0x0, ttl 64, id 40122, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.57986 > 127.0.0.1.8583: Flags [.], cksum 0xfe28 (incorrect -> 0xa24c), seq 1, ack 1, win 64, options [nop,nop,TS val 3834513012 ecr 843657843], length 0
+2026-12-09 16:35:10.329331 IP (tos 0x0, ttl 64, id 40123, offset 0, flags [DF], proto TCP (6), length 114)
+    127.0.0.1.57986 > 127.0.0.1.8583: Flags [P.], seq 1:63, ack 1, win 64, options [nop,nop,TS val 3834513012 ecr 843657843], length 62
+2026-12-09 16:35:10.329333 IP (tos 0x0, ttl 64, id 64169, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.8583 > 127.0.0.1.57986: Flags [.], cksum 0xfe28 (incorrect -> 0xa20e), seq 1, ack 63, win 64, options [nop,nop,TS val 843657843 ecr 3834513012], length 0
+2026-12-09 16:35:40.340823 IP (tos 0x0, ttl 64, id 44674, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.8584 > 127.0.0.1.54184: Flags [F.], cksum 0xfe28 (incorrect -> 0xe3e6), seq 1, ack 63, win 64, options [nop,nop,TS val 1151644650 ecr 3431942304], length 0
+2026-12-09 16:35:40.340909 IP (tos 0x0, ttl 64, id 40124, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.57986 > 127.0.0.1.8583: Flags [F.], cksum 0xfe28 (incorrect -> 0x2cd1), seq 63, ack 1, win 64, options [nop,nop,TS val 3834543024 ecr 843657843], length 0
+2026-12-09 16:35:40.341042 IP (tos 0x0, ttl 64, id 61971, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.54184 > 127.0.0.1.8584: Flags [F.], cksum 0xfe28 (incorrect -> 0x6ea9), seq 63, ack 2, win 64, options [nop,nop,TS val 3431972316 ecr 1151644650], length 0
+2026-12-09 16:35:40.341072 IP (tos 0x0, ttl 64, id 44675, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.8584 > 127.0.0.1.54184: Flags [.], cksum 0xfe28 (incorrect -> 0x6ea9), seq 2, ack 64, win 64, options [nop,nop,TS val 1151644650 ecr 3431972316], length 0
+2026-12-09 16:35:40.341092 IP (tos 0x0, ttl 64, id 64170, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.8583 > 127.0.0.1.57986: Flags [F.], cksum 0xfe28 (incorrect -> 0xb793), seq 1, ack 64, win 64, options [nop,nop,TS val 843687855 ecr 3834543024], length 0
+2026-12-09 16:35:40.341114 IP (tos 0x0, ttl 64, id 40125, offset 0, flags [DF], proto TCP (6), length 52)
+    127.0.0.1.57986 > 127.0.0.1.8583: Flags [.], cksum 0xfe28 (incorrect -> 0xb793), seq 64, ack 2, win 64, options [nop,nop,TS val 3834543024 ecr 843687855], length 0

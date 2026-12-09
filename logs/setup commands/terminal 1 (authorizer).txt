@@ -1,0 +1,39 @@
+root@2a3acb152d2b:/workspace# source .venv/bin/activate
+((.venv) ) root@2a3acb152d2b:/workspace# python simulator/server.py --host 127.0.0.1 --port 8583 --spec simulator/specs/nibss-v1.16.json --rules simulator/rules/nibss-rules.json --framing binary-2 --timeout 300
+[2026-12-09T15:08:12.687] ISO 8583 server listening on 127.0.0.1:8583; spec=simulator/specs/nibss-v1.16.json
+[2026-12-09T15:08:12.687] Rules loaded from simulator/rules/nibss-rules.json
+
+[2026-12-09T15:08:57.374] SERVER RECEIVED LEG 1 from 127.0.0.1
+spec        : simulator/specs/nibss-v1.16.json
+wire length : 60 bytes
+raw         : 080022380000008000009D000012091508578000011508571209TERM0001
+parsed      :
+{
+  "t": "0800",
+  "p": "2238000000800000",
+  "3": "9D0000",
+  "7": "1209150857",
+  "11": "800001",
+  "12": "150857",
+  "13": "1209",
+  "41": "TERM0001"
+}
+[2026-12-09T15:08:57.407] RULE: acknowledge network sign-on; template=/workspace/simulator/rules/responses/network-sign-on-approved.json
+
+[2026-12-09T15:08:57.408] SERVER SENT LEG 2
+spec        : simulator/specs/nibss-v1.16.json
+wire length : 56 bytes
+raw         : 081002380000028000001209150857800001150857120900TERM0001
+parsed      :
+{
+  "7": "1209150857",
+  "11": "800001",
+  "12": "150857",
+  "13": "1209",
+  "39": "00",
+  "41": "TERM0001",
+  "t": "0810",
+  "p": "0238000002800000"
+}
+[2026-12-09T15:08:57.411] SERVER: client closed the connection
+[2026-12-09T15:09:47.658] SERVER: client closed the connection

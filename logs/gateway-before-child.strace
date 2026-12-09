@@ -1,0 +1,65 @@
+4483  17:05:20.878751 close(3</etc/ld.so.cache>) = 0 <0.000095>
+4483  17:05:20.881125 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\20t\2\0\0\0\0\0"..., 832) = 832 <0.000084>
+4483  17:05:20.883255 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000121>
+4483  17:05:20.885356 close(3</usr/lib/locale/C.utf8/LC_IDENTIFICATION>) = 0 <0.000152>
+4483  17:05:20.886460 close(3</usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache>) = 0 <0.000124>
+4483  17:05:20.889223 close(3</usr/lib/locale/C.utf8/LC_MEASUREMENT>) = 0 <0.000326>
+4483  17:05:20.891704 close(3</usr/lib/locale/C.utf8/LC_TELEPHONE>) = 0 <0.000088>
+4483  17:05:20.892628 close(3</usr/lib/locale/C.utf8/LC_ADDRESS>) = 0 <0.000087>
+4483  17:05:20.893654 close(3</usr/lib/locale/C.utf8/LC_NAME>) = 0 <0.000128>
+4483  17:05:20.894749 close(3</usr/lib/locale/C.utf8/LC_PAPER>) = 0 <0.000265>
+4483  17:05:20.895849 close(3</usr/lib/locale/C.utf8/LC_MESSAGES>) = 0 <0.000107>
+4483  17:05:20.896550 close(3</usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES>) = 0 <0.000047>
+4483  17:05:20.897226 close(3</usr/lib/locale/C.utf8/LC_MONETARY>) = 0 <0.000070>
+4483  17:05:20.897853 close(3</usr/lib/locale/C.utf8/LC_COLLATE>) = 0 <0.000117>
+4483  17:05:20.898749 close(3</usr/lib/locale/C.utf8/LC_TIME>) = 0 <0.000084>
+4483  17:05:20.899407 close(3</usr/lib/locale/C.utf8/LC_NUMERIC>) = 0 <0.000041>
+4483  17:05:20.900066 close(3</usr/lib/locale/C.utf8/LC_CTYPE>) = 0 <0.000052>
+4483  17:05:20.904156 close(3</etc/ld.so.cache>) = 0 <0.000055>
+4483  17:05:20.904583 read(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832 <0.000085>
+4483  17:05:20.906082 close(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>) = 0 <0.000162>
+4483  17:05:20.906697 read(3</usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832 <0.000120>
+4483  17:05:20.908453 close(3</usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30>) = 0 <0.000086>
+4483  17:05:20.908750 read(3</usr/lib/x86_64-linux-gnu/libgcc_s.so.1>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832 <0.000051>
+4483  17:05:20.909862 close(3</usr/lib/x86_64-linux-gnu/libgcc_s.so.1>) = 0 <0.000075>
+4483  17:05:20.910200 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\20t\2\0\0\0\0\0"..., 832) = 832 <0.000083>
+4483  17:05:20.911330 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000049>
+4483  17:05:20.911652 read(3</usr/lib/x86_64-linux-gnu/libm.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832 <0.000049>
+4483  17:05:20.913046 close(3</usr/lib/x86_64-linux-gnu/libm.so.6>) = 0 <0.000059>
+4483  17:05:20.920683 write(3<anon_inode:[eventfd]>, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000123>
+4483  17:05:20.921636 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 6<TCP:[98345]> <0.000259>
+4483  17:05:20.926284 setsockopt(6<TCP:[98345]>, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0 <0.000099>
+4483  17:05:20.927365 bind(6<TCP:[98345]>, {sa_family=AF_INET, sin_port=htons(8584), sin_addr=inet_addr("127.0.0.1")}, 16) = 0 <0.000195>
+4483  17:05:20.928063 listen(6<TCP:[127.0.0.1:8584]>, 4096) = 0 <0.000085>
+4483  17:05:20.928580 write(2</dev/pts/3<char 136:3>>, "[gateway] ", 10) = 10 <0.000095>
+4483  17:05:20.928829 write(2</dev/pts/3<char 136:3>>, "Listening on 127.0.0.1:8584", 27) = 27 <0.000073>
+4483  17:05:20.929005 write(2</dev/pts/3<char 136:3>>, "\n", 1) = 1 <0.000103>
+4483  17:05:20.929324 accept(6<TCP:[127.0.0.1:8584]>, NULL, NULL) = 7<TCP:[127.0.0.1:8584->127.0.0.1:34782]> <27.834964>
+4483  17:05:48.768114 accept(6<TCP:[127.0.0.1:8584]>, NULL, NULL <unfinished ...>
+4555  17:05:48.769273 write(9<anon_inode:[eventfd]>, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000081>
+4555  17:05:48.772222 poll([{fd=7<TCP:[127.0.0.1:8584->127.0.0.1:34782]>, events=POLLIN}], 1, 299999) = 1 ([{fd=7, revents=POLLIN}]) <0.000197>
+4555  17:05:48.772702 recvfrom(7<TCP:[127.0.0.1:8584->127.0.0.1:34782]>, "\0<", 2, 0, NULL, NULL) = 2 <0.000068>
+4555  17:05:48.773162 poll([{fd=7<TCP:[127.0.0.1:8584->127.0.0.1:34782]>, events=POLLIN}], 1, 299999) = 1 ([{fd=7, revents=POLLIN}]) <0.000080>
+4555  17:05:48.774065 recvfrom(7<TCP:[127.0.0.1:8584->127.0.0.1:34782]>, "080022380000008000009D0000120917"..., 60, 0, NULL, NULL) = 60 <0.000143>
+4555  17:05:48.774654 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 13<TCP:[98375]> <0.000209>
+4555  17:05:48.777148 connect(13<TCP:[98375]>, {sa_family=AF_INET, sin_port=htons(8583), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress) <0.000476>
+4555  17:05:48.778573 poll([{fd=13<TCP:[127.0.0.1:43208->127.0.0.1:8583]>, events=POLLOUT}], 1, -1) = 1 ([{fd=13, revents=POLLOUT}]) <0.000087>
+4555  17:05:48.779584 getsockopt(13<TCP:[127.0.0.1:43208->127.0.0.1:8583]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0 <0.000085>
+4555  17:05:48.780343 poll([{fd=13<TCP:[127.0.0.1:43208->127.0.0.1:8583]>, events=POLLOUT}], 1, 29999) = 1 ([{fd=13, revents=POLLOUT}]) <0.000165>
+4555  17:05:48.780941 sendto(13<TCP:[127.0.0.1:43208->127.0.0.1:8583]>, "\0>080022380000008000009D00001209"..., 62, MSG_NOSIGNAL, NULL, 0) = 62 <0.000174>
+4555  17:05:48.781505 poll([{fd=13<TCP:[127.0.0.1:43208->127.0.0.1:8583]>, events=POLLIN}], 1, 29999) = 0 (Timeout) <30.001463>
+4555  17:06:18.783551 write(2</dev/pts/3<char 136:3>>, "[gateway] ", 10) = 10 <0.000302>
+4555  17:06:18.784405 write(2</dev/pts/3<char 136:3>>, "Upstream response timed out or d"..., 43) = 43 <0.000280>
+4555  17:06:18.785094 write(2</dev/pts/3<char 136:3>>, "\n", 1) = 1 <0.000182>
+4555  17:06:18.786012 close(7<TCP:[127.0.0.1:8584->127.0.0.1:34782]>) = 0 <0.000588>
+4555  17:06:18.787263 close(13<TCP:[127.0.0.1:43208->127.0.0.1:8583]>) = 0 <0.000397>
+4555  17:06:18.789752 close(12</workspace/gateway/lab.sqlite>) = 0 <0.000241>
+4555  17:06:18.790851 close(10<anon_inode:[eventpoll]>) = 0 <0.000334>
+4555  17:06:18.791878 close(11<anon_inode:[timerfd]>) = 0 <0.000191>
+4555  17:06:18.792587 close(9<anon_inode:[eventfd]>) = 0 <0.000318>
+4555  17:06:18.795999 +++ exited with 0 +++
+4483  17:06:19.564380 <... accept resumed>) = ? ERESTARTSYS (To be restarted if SA_RESTART is set) <30.796177>
+4483  17:06:19.564825 --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+4483  17:06:19.565206 accept(6<TCP:[127.0.0.1:8584]>, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set) <1.202002>
+4483  17:06:20.767654 --- SIGINT {si_signo=SIGINT, si_code=SI_KERNEL} ---
+4483  17:06:20.769709 +++ killed by SIGINT +++
