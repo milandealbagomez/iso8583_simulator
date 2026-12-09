@@ -1,0 +1,11 @@
+[2026-12-09T17:19:23.654] ISO 8583 server listening on 127.0.0.1:53653; spec=/workspace/simulator/specs/nibss-v1.16.json
+[2026-12-09T17:19:23.654] Rules loaded from /workspace/simulator/rules/nibss-rules.json
+[2026-12-09T17:19:23.671] SERVER: client closed the connection
+[2026-12-09T17:19:23.689] RULE: acknowledge network sign-on; template=/workspace/simulator/rules/responses/network-sign-on-approved.json
+PASS direct authorizer exchange
+[2026-12-09T17:19:23.689] SERVER: client closed the connection
+[gateway] Listening on 127.0.0.1:44479
+[2026-12-09T17:19:23.747] RULE: acknowledge network sign-on; template=/workspace/simulator/rules/responses/network-sign-on-approved.json
+[gateway] forwarded MTI=0800 elapsed_ms=3
+PASS gateway-mediated exchange
+[2026-12-09T17:19:23.749] SERVER: client closed the connection
