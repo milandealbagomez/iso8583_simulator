@@ -1,0 +1,5 @@
+/workspace/build/CMakeFiles/iso8583_parser.dir
+/workspace/build/CMakeFiles/gateway.dir
+/workspace/build/CMakeFiles/database.dir
+/workspace/build/CMakeFiles/edit_cache.dir
+/workspace/build/CMakeFiles/rebuild_cache.dir
