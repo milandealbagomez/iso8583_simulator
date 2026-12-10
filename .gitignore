@@ -1,0 +1,4 @@
+/build/
+/payments.sqlite
+/payments.sqlite-wal
+/payments.sqlite-shm

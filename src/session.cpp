@@ -263,6 +263,33 @@ std::string decision(const ParsedMessage& request, Database* db) {
         return "96";
     }
 }
+
+// Permissions are administered outside the gateway. The gateway only
+// performs a parameterized read; it never creates, updates, or deletes rows.
+std::string permission_decision(const ParsedMessage& request, Database* db) {
+    if (request.mti != "0100" && request.mti != "0200") return "";
+
+    // The transaction identifier is the four-character MTI followed by the
+    // first two characters of DE3 (processing code).
+    if (!request.present[3] || request.fields[3].size() < 2 ||
+        !request.present[42]) return "30";
+    if (!db) return "96";
+
+    const std::string merchant = right_trim(request.fields[42]);
+    const std::string transaction_type = request.mti + request.fields[3].substr(0, 2);
+    try {
+        auto permission = db->prepare(
+            "SELECT 1 FROM merchant_permissions "
+            "WHERE merchant_ref=:merchant AND transaction_type=:transaction_type LIMIT 1");
+        permission.bind(":merchant", std::string_view(merchant));
+        permission.bind(":transaction_type", std::string_view(transaction_type));
+        return permission.step() ? "" : "58";
+    } catch (const std::exception& error) {
+        log(std::string("Merchant permission database error: ") + error.what());
+        return "96";
+    }
+}
+
 ParsedMessage make_decline(const ParsedMessage& request, const std::string& code) {
     ParsedMessage response{};
     response.mti=request.mti=="0100" ? "0110" : "0210";
@@ -295,6 +322,11 @@ void Session::start() {
             }
             bool local=(request.mti=="0100" || request.mti=="0200");
             std::string reason=local ? decision(request,database_.get()) : "";
+            // Run permissions after the existing validation/registration checks:
+            // an unregistered merchant keeps response 03, while a registered
+            // merchant without this transaction permission receives response 58.
+            if (reason.empty() && local)
+                reason = permission_decision(request, database_.get());
             if(!reason.empty()) {
                 const auto response=make_decline(request,reason);
                 std::string output=framed(parser.compose(response));
