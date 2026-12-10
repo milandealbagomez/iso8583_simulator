@@ -8,6 +8,7 @@
 
 #include "logger.hpp"
 #include "iso8583_parser.hpp"
+#include "card_expiration.hpp"
 #include <stdexcept>
 #include <string>
 #include <algorithm>
@@ -25,6 +26,13 @@ std::string now_utc() {
     char buffer[32];
     std::strftime(buffer,sizeof(buffer),"%Y-%m-%dT%H:%M:%SZ",&tm);
     return buffer;
+}
+int utc_calendar_year() {
+    const std::time_t received = std::time(nullptr);
+    std::tm utc{};
+    if (!gmtime_r(&received, &utc))
+        throw std::runtime_error("cannot determine UTC calendar year");
+    return utc.tm_year + 1900;
 }
 std::string transaction_date(const std::string& mmdd) {
     if(mmdd.size()!=4 || mmdd.find_first_not_of("0123456789")!=std::string::npos)
@@ -265,7 +273,10 @@ std::string decision(const ParsedMessage& request, Database* db) {
 }
 ParsedMessage make_decline(const ParsedMessage& request, const std::string& code) {
     ParsedMessage response{};
-    response.mti=request.mti=="0100" ? "0110" : "0210";
+    response.mti = request.mti;
+    if (response.mti.size() != 4 || response.mti[2] != '0')
+        throw std::runtime_error("cannot construct response MTI for request");
+    ++response.mti[2];
     for(int de : {11,13,37,41}) {
         if(request.present[de]) {
             response.present[de]=true;
@@ -286,6 +297,7 @@ void Session::start() {
         for(;;) {
             std::string input;
             if(!read_frame(client_.native_handle(),input,idle_timeout))break;
+            const int received_utc_year = utc_calendar_year();
             auto started=std::chrono::steady_clock::now();
             ParsedMessage request{};
             try {request=parser.parse(input.substr(2));}
@@ -293,8 +305,17 @@ void Session::start() {
                 log(std::string("Malformed ISO payload, session closed: ")+e.what());
                 break;
             }
+            const auto expiration_result =
+                validate_card_expiration(request, received_utc_year);
+            std::string reason;
+            if (expiration_result == CardExpirationResult::format_error)
+                reason = "30";
+            else if (expiration_result == CardExpirationResult::expired)
+                reason = "54";
+
             bool local=(request.mti=="0100" || request.mti=="0200");
-            std::string reason=local ? decision(request,database_.get()) : "";
+            if (reason.empty() && local)
+                reason = decision(request,database_.get());
             if(!reason.empty()) {
                 const auto response=make_decline(request,reason);
                 std::string output=framed(parser.compose(response));

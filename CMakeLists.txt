@@ -7,16 +7,26 @@ target_include_directories(iso8583_parser PUBLIC include)
 target_compile_options(iso8583_parser PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
 find_package(Threads REQUIRED)
 # Boost.System is header-only for modern Boost; avoid mandatory binary package.
-add_executable(gateway src/main.cpp src/gateway.cpp src/session.cpp src/logger.cpp)
+add_executable(gateway
+    src/main.cpp
+    src/gateway.cpp
+    src/session.cpp
+    src/logger.cpp
+    src/card_expiration.cpp
+)
 target_include_directories(gateway PRIVATE include)
 target_compile_options(gateway PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
 target_compile_definitions(gateway PRIVATE BOOST_ERROR_CODE_HEADER_ONLY)
 target_link_libraries(gateway PRIVATE iso8583_parser Threads::Threads)
 include(CTest)
 if(BUILD_TESTING)
-  add_executable(test_parser tests/test_parser.cpp)
-  target_link_libraries(test_parser PRIVATE iso8583_parser)
-  add_test(NAME parser_complete COMMAND test_parser)
+  add_executable(test_card_expiration
+      tests/test_card_expiration.cpp
+      src/card_expiration.cpp
+  )
+  target_include_directories(test_card_expiration PRIVATE include)
+  target_link_libraries(test_card_expiration PRIVATE iso8583_parser)
+  add_test(NAME card_expiration COMMAND test_card_expiration)
 endif()
 
 # Day 4 infrastructure skeleton: intentionally incomplete.
