@@ -1,0 +1,50 @@
+PASS disposable lab database initialized
+PASS schema initialization preserved pre-existing transaction row
+PASS synthetic authorizer and gateway started
+PASS merchant 1 purchase 020000 permitted: response 0210, DE39=00, forwarded
+PASS merchant 1 02004F permitted: response 0210, DE39=00, forwarded
+PASS merchant 3 02004F denied locally: response 0210, DE39=58, not forwarded
+PASS merchant 1 refund 020020 permitted: response 0210, DE39=00, forwarded
+PASS merchant 4 pre-authorization 010060 permitted: response 0110, DE39=00, forwarded
+PASS merchant 1 010060 denied locally: response 0110, DE39=58, not forwarded
+PASS external database permission inserted while gateway remained running
+PASS new permission took effect without recompilation or gateway restart: response 0210, DE39=00, forwarded
+PASS advice retained existing forwarding behavior: response 0230, DE39=00, forwarded
+PASS reversal retained existing forwarding behavior: response 0430, DE39=00, forwarded
+PASS network management retained existing forwarding behavior: response 0810, DE39=00, forwarded
+PASS unregistered merchant retains response 03: response 0210, DE39=03, not forwarded
+PASS transaction persistence queried:
+   ('ADVICE', 'APPROVED', '00', 1)
+   ('AUTHORIZATION', 'APPROVED', '00', 1)
+   ('AUTHORIZATION', 'DECLINED', '58', 1)
+   ('FINANCIAL', 'APPROVED', '00', 4)
+   ('FINANCIAL', 'DECLINED', '03', 1)
+   ('FINANCIAL', 'DECLINED', '58', 1)
+   ('FINANCIAL', 'PENDING', None, 1)
+   ('REVERSAL', 'APPROVED', '00', 1)
+ALL MERCHANT PERMISSION INTEGRATION CHECKS PASSED
+--- gateway log ---
+[gateway] Listening on 127.0.0.1:49313
+[gateway] forwarded MTI=0200 elapsed_ms=6
+[gateway] forwarded MTI=0200 elapsed_ms=6
+[gateway] local decline MTI=0200 code=58 elapsed_ms=9
+[gateway] forwarded MTI=0200 elapsed_ms=5
+[gateway] forwarded MTI=0100 elapsed_ms=6
+[gateway] local decline MTI=0100 code=58 elapsed_ms=5
+[gateway] forwarded MTI=0200 elapsed_ms=5
+[gateway] forwarded MTI=0220 elapsed_ms=4
+[gateway] forwarded MTI=0420 elapsed_ms=5
+[gateway] forwarded MTI=0800 elapsed_ms=0
+[gateway] local decline MTI=0200 code=03 elapsed_ms=4
+
+--- authorizer log ---
+Synthetic authorizer listening on 127.0.0.1:42507
+Authorizer RX MTI=0200 DE3=000000 DE42=MERCHANT0000001 STAN=375977 RRN=475611076403
+Authorizer RX MTI=0200 DE3=4F0000 DE42=MERCHANT0000001 STAN=180491 RRN=793337081765
+Authorizer RX MTI=0200 DE3=200000 DE42=MERCHANT0000001 STAN=407065 RRN=909983663572
+Authorizer RX MTI=0100 DE3=600000 DE42=MERCHANT0000004 STAN=957943 RRN=466904924036
+Authorizer RX MTI=0200 DE3=4F0000 DE42=MERCHANT0000003 STAN=542874 RRN=781412826645
+Authorizer RX MTI=0220 DE3=4F0000 DE42=MERCHANT0000003 STAN=457207 RRN=057979913517
+Authorizer RX MTI=0420 DE3=4F0000 DE42=MERCHANT0000003 STAN=335297 RRN=116198922749
+Authorizer RX MTI=0800 DE3=- DE42=- STAN=262313 RRN=750401393844
+
